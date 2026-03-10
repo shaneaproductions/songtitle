@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Song Title Workshop — Songwriting Breakthroughs</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --accent: #5e9be6;
+    --accent-dim: #4a7dba;
+    --text-primary: #f0ece4;
+    --text-secondary: #9a9488;
+    --text-muted: #5a5650;
+    --but-color: #e07c5a;
+    --therefore-color: #6ab89a;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Outfit', 'Helvetica Neue', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text-primary);
+    font-family: var(--font-body); min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { text-align: center; padding: 36px 20px 0; }
+  .header-tag { font-size: 10px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 8px; }
+  .header h1 { font-family: var(--font-display); font-size: 32px; font-weight: 800; margin: 0 0 6px; line-height: 1.1; }
+  .header-sub { font-size: 13px; color: var(--text-secondary); max-width: 440px; margin: 0 auto; }
+
+  .tab-bar { display: flex; justify-content: center; gap: 4px; padding: 24px 16px 0; flex-wrap: wrap; }
+  .tab-btn { padding: 10px 18px; border-radius: 8px; background: transparent; border: 1px solid transparent; color: var(--text-secondary); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; letter-spacing: 0.03em; transition: all 0.2s; }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active { background: rgba(94,155,230,0.12); border-color: rgba(94,155,230,0.27); color: var(--accent); }
+
+  .active-title-bar { margin: 20px auto 0; max-width: 700px; padding: 0 20px; display: none; }
+  .active-title-bar.visible { display: block; }
+  .active-title-inner { background: var(--surface2); border-radius: 10px; border: 1px solid rgba(94,155,230,0.2); padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .atl { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; flex-shrink: 0; }
+  .att { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text-primary); font-style: italic; flex: 1; word-break: break-word; }
+  .atn { font-size: 11px; color: var(--text-muted); }
+
+  .content { max-width: 740px; margin: 24px auto; padding: 0 20px 60px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .picker-display { min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; text-align: center; }
+  .picker-number { font-size: 11px; color: var(--text-muted); letter-spacing: 0.12em; margin-bottom: 10px; }
+  .picker-title { font-family: var(--font-display); font-size: 36px; font-weight: 800; font-style: italic; line-height: 1.2; max-width: 580px; transition: opacity 0.1s; }
+  .picker-title.spinning { opacity: 0.5; }
+  .picker-placeholder { font-family: var(--font-display); font-size: 22px; color: var(--text-muted); font-style: italic; }
+  .draw-btn { padding: 16px 48px; border-radius: 50px; background: var(--accent); border: none; cursor: pointer; font-family: var(--font-body); font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 0 30px rgba(94,155,230,0.2); transition: all 0.2s; }
+  .draw-btn:hover { box-shadow: 0 0 40px rgba(94,155,230,0.35); transform: translateY(-1px); }
+  .draw-btn:disabled { background: var(--accent-dim); box-shadow: none; cursor: default; transform: none; }
+  .view-all-btn { margin-top: 16px; padding: 10px 28px; border-radius: 50px; background: transparent; border: 1px solid rgba(94,155,230,0.35); cursor: pointer; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; transition: all 0.2s; }
+  .view-all-btn:hover { background: rgba(94,155,230,0.1); border-color: rgba(94,155,230,0.55); }
+
+  .history { margin-top: 40px; text-align: left; border-top: 1px solid rgba(90,86,80,0.13); padding-top: 20px; }
+  .history-heading { font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+  .history-item { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(90,86,80,0.08); }
+  .history-num { font-size: 11px; color: var(--text-muted); min-width: 32px; text-align: right; }
+  .history-title { font-family: var(--font-display); font-size: 15px; font-style: italic; color: var(--text-secondary); }
+
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: flex-start; padding: 40px 20px; overflow-y: auto; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--surface); border: 1px solid rgba(94,155,230,0.2); border-radius: 14px; width: 100%; max-width: 600px; max-height: 80vh; display: flex; flex-direction: column; animation: modalIn 0.25s ease; }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid rgba(90,86,80,0.15); flex-shrink: 0; }
+  .modal-header h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+  .modal-count { font-size: 12px; color: var(--text-muted); margin-left: 12px; }
+  .modal-close { background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; padding: 4px 8px; line-height: 1; border-radius: 6px; }
+  .modal-close:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+  .modal-search { padding: 12px 24px; border-bottom: 1px solid rgba(90,86,80,0.1); flex-shrink: 0; }
+  .modal-search input { width: 100%; padding: 10px 14px; background: var(--surface2); border: 1px solid rgba(90,86,80,0.2); border-radius: 8px; color: var(--text-primary); font-family: var(--font-body); font-size: 14px; outline: none; }
+  .modal-search input:focus { border-color: var(--accent); }
+  .modal-search input::placeholder { color: var(--text-muted); }
+  .modal-list { overflow-y: auto; padding: 8px 0; flex: 1; }
+  .modal-item { display: flex; align-items: center; gap: 14px; padding: 10px 24px; cursor: pointer; transition: background 0.12s; }
+  .modal-item:hover { background: rgba(94,155,230,0.06); }
+  .modal-item-num { font-size: 11px; color: var(--text-muted); min-width: 32px; text-align: right; flex-shrink: 0; }
+  .modal-item-title { font-family: var(--font-display); font-size: 16px; color: var(--text-secondary); font-style: italic; transition: color 0.12s; }
+  .modal-item:hover .modal-item-title { color: var(--text-primary); }
+  .modal-item.selected .modal-item-title, .modal-item.selected .modal-item-num { color: var(--accent); }
+
+  .section-chapter { font-size: 11px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
+  .section-head h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin-bottom: 2px; }
+  .section-tagline { font-family: var(--font-display); font-size: 14px; font-style: italic; color: var(--text-secondary); margin-bottom: 16px; }
+  .section-sub { font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; margin-bottom: 20px; }
+  .section-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; max-width: 580px; }
+
+  .book-outline {
+    background: var(--surface);
+    border: 1px solid rgba(94,155,230,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .book-outline-heading { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 10px; }
+  .book-outline p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 10px; }
+  .book-outline p:last-child { margin-bottom: 0; }
+  .hl { color: var(--accent); }
+  .book-outline .dim-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin: 14px 0 6px; display: block; }
+  .book-outline .example-item { font-size: 12px; color: var(--text-muted); line-height: 1.6; padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .book-outline .example-item::before { content: '·'; position: absolute; left: 0; color: var(--accent); }
+
+  .verse-box { background: var(--surface2); border-radius: 8px; border: 1px solid rgba(90,86,80,0.13); padding: 12px 14px; }
+  .verse-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .verse-label span { font-size: 10px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.15em; }
+  .verse-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 14px; padding: 0 4px; line-height: 1; }
+  .verse-remove:hover { color: var(--text-primary); }
+  .verse-input { width: 100%; background: transparent; border: none; color: var(--text-primary); font-family: var(--font-display); font-size: 16px; font-style: italic; resize: none; outline: none; line-height: 1.4; }
+  .add-verse-btn { background: none; border: 1px dashed rgba(90,86,80,0.27); border-radius: 8px; padding: 10px 0; color: var(--text-muted); font-size: 12px; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.15s; width: 100%; }
+  .add-verse-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .chorus-block { background: linear-gradient(135deg, rgba(94,155,230,0.09), rgba(94,155,230,0.03)); border: 2px solid rgba(94,155,230,0.33); border-radius: 10px; padding: 24px 18px; width: 100%; text-align: center; display: flex; flex-direction: column; justify-content: center; min-height: 80px; }
+  .chorus-label { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 8px; }
+  .chorus-title-text { font-family: var(--font-display); font-size: 20px; font-weight: 700; font-style: italic; line-height: 1.3; word-break: break-word; }
+
+  .map2d-layout { display: flex; gap: 32px; align-items: stretch; position: relative; z-index: 1; }
+  .map2d-verses { display: flex; flex-direction: column; gap: 12px; flex: 0 0 55%; }
+  .map2d-chorus-col { flex: 0 0 38%; display: flex; align-items: center; }
+  #map2d-canvas, #map3d-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+  .map3d-layout { display: flex; gap: 24px; align-items: flex-start; position: relative; z-index: 1; }
+  .map3d-chain { flex: 0 0 58%; display: flex; flex-direction: column; }
+  .map3d-chorus-col { flex: 0 0 36%; display: flex; align-items: center; min-height: 300px; }
+  .connector-row { display: flex; align-items: center; gap: 8px; padding: 6px 0 6px 18px; }
+  .connector-line { width: 2px; height: 18px; }
+  .connector-btn { border-radius: 20px; padding: 4px 16px; font-family: var(--font-body); font-size: 12px; font-weight: 700; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.15s; }
+  .connector-btn.but { background: rgba(224,124,90,0.09); border: 1px solid rgba(224,124,90,0.27); color: var(--but-color); }
+  .connector-btn.therefore { background: rgba(106,184,154,0.09); border: 1px solid rgba(106,184,154,0.27); color: var(--therefore-color); }
+
+  .chorus-card { background: var(--surface); border: 1px solid rgba(90,86,80,0.13); border-radius: 10px; overflow: hidden; transition: all 0.25s; margin-bottom: 14px; }
+  .chorus-card.open { background: var(--surface2); border-color: rgba(94,155,230,0.27); }
+  .chorus-card-header { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: none; border: none; cursor: pointer; text-align: left; color: inherit; font-family: var(--font-body); }
+  .chorus-card-rank { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.12em; min-width: 24px; }
+  .pattern-boxes { display: flex; gap: 4px; align-items: center; flex-shrink: 0; }
+  .pattern-box { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; font-family: var(--font-body); }
+  .pattern-box.t-line { background: var(--accent); color: #fff; }
+  .pattern-box.swing { background: transparent; border: 1.5px dashed var(--text-muted); color: var(--text-muted); }
+  .chorus-card-info { flex: 1; margin-left: 8px; }
+  .chorus-card-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+  .chorus-card-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; line-height: 1.5; }
+  .chorus-chevron { font-size: 18px; color: var(--text-muted); transition: transform 0.2s; }
+  .chorus-card.open .chorus-chevron { transform: rotate(180deg); }
+  .chorus-card-body { display: none; padding: 0 20px 20px 60px; }
+  .chorus-card.open .chorus-card-body { display: block; }
+
+  .detail-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 8px; }
+  .detail-label.accent { color: var(--accent); }
+  .detail-label.muted { color: var(--text-muted); }
+  .card-prose { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
+  .fit-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .fit-tag { background: rgba(94,155,230,0.08); border: 1px solid rgba(94,155,230,0.2); border-radius: 20px; padding: 4px 12px; font-size: 12px; }
+  .prosody-tips { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .prosody-tip { display: flex; gap: 10px; align-items: flex-start; }
+  .prosody-tip-icon { font-size: 10px; color: var(--accent); margin-top: 4px; flex-shrink: 0; }
+  .prosody-tip-text { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  .chorus-preview { margin-top: 18px; padding: 14px 16px; background: var(--bg); border-radius: 8px; border: 1px solid rgba(90,86,80,0.13); }
+  .preview-line { padding: 4px 10px; border-radius: 4px; margin-bottom: 4px; }
+  .preview-line.t-line { font-family: var(--font-display); font-size: 16px; font-weight: 700; font-style: italic; background: rgba(94,155,230,0.06); border-left: 3px solid var(--accent); }
+  .preview-line.swing-line { font-size: 13px; color: var(--text-muted); border-left: 3px solid transparent; }
+  .no-title-msg { font-size: 14px; color: var(--text-muted); padding: 40px 0; text-align: center; }
+
+  /* Admin panel */
+  .lock-btn {
+    padding: 10px 16px; border-radius: 8px; background: transparent;
+    border: 1px solid rgba(90,86,80,0.25); color: var(--text-muted);
+    font-family: var(--font-body); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; line-height: 1; margin-left: 4px;
+    letter-spacing: 0.03em;
+  }
+  .lock-btn:hover { color: var(--accent); }
+  .lock-btn.active { background: rgba(94,155,230,0.12); border-color: rgba(94,155,230,0.27); color: var(--accent); }
+
+  .admin-gate { text-align: center; padding: 60px 20px; }
+  .admin-gate-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+  .admin-gate p { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; max-width: 360px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+  .pin-row { display: flex; justify-content: center; gap: 8px; align-items: center; }
+  .pin-input {
+    width: 160px; padding: 12px 16px; background: var(--surface2);
+    border: 1px solid rgba(90,86,80,0.25); border-radius: 8px;
+    color: var(--text-primary); font-family: var(--font-body); font-size: 24px;
+    outline: none; text-align: center; letter-spacing: 0.35em;
+  }
+  .pin-input:focus { border-color: var(--accent); }
+  .pin-input::placeholder { color: var(--text-muted); letter-spacing: 0.08em; }
+  .pin-submit {
+    padding: 12px 24px; border-radius: 8px; background: var(--accent);
+    border: none; cursor: pointer; font-family: var(--font-body);
+    font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.06em;
+    transition: all 0.15s;
+  }
+  .pin-submit:hover { box-shadow: 0 0 20px rgba(94,155,230,0.25); }
+  .pin-error { font-size: 12px; color: var(--but-color); margin-top: 10px; display: none; }
+
+  .admin-inner { max-width: 600px; margin: 0 auto; }
+  .admin-header-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+  }
+  .admin-header-row h3 {
+    font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  }
+  .admin-count {
+    font-size: 12px; color: var(--text-muted); font-weight: 600;
+    background: var(--surface2); padding: 4px 12px; border-radius: 20px;
+  }
+  .admin-lock-btn {
+    padding: 8px 20px; border-radius: 50px; background: transparent;
+    border: 1px solid rgba(224,124,90,0.35); cursor: pointer;
+    font-family: var(--font-body); font-size: 12px; font-weight: 600;
+    color: var(--but-color); letter-spacing: 0.06em; transition: all 0.2s;
+  }
+  .admin-lock-btn:hover { background: rgba(224,124,90,0.08); }
+
+  .admin-add-row {
+    display: flex; gap: 8px; margin-bottom: 20px;
+  }
+  .admin-add-input {
+    flex: 1; padding: 12px 16px; background: var(--surface2);
+    border: 1px solid rgba(90,86,80,0.25); border-radius: 8px;
+    color: var(--text-primary); font-family: var(--font-body); font-size: 14px;
+    outline: none;
+  }
+  .admin-add-input:focus { border-color: var(--accent); }
+  .admin-add-input::placeholder { color: var(--text-muted); }
+  .admin-add-btn {
+    padding: 12px 24px; border-radius: 8px; background: var(--accent);
+    border: none; cursor: pointer; font-family: var(--font-body);
+    font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .admin-add-btn:hover { box-shadow: 0 0 20px rgba(94,155,230,0.25); }
+
+  .admin-actions-row {
+    display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .admin-small-btn {
+    padding: 6px 14px; border-radius: 6px; background: var(--surface2);
+    border: 1px solid rgba(90,86,80,0.2); cursor: pointer;
+    font-family: var(--font-body); font-size: 11px; font-weight: 600;
+    color: var(--text-secondary); letter-spacing: 0.04em; transition: all 0.15s;
+  }
+  .admin-small-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .admin-small-btn.danger { border-color: rgba(224,124,90,0.3); color: var(--but-color); }
+  .admin-small-btn.danger:hover { background: rgba(224,124,90,0.08); }
+
+  .dup-result-box {
+    background: var(--surface); border: 1px solid rgba(90,86,80,0.15);
+    border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;
+    animation: explFadeIn 0.25s ease;
+  }
+  .dup-result-box.clean { border-left: 3px solid var(--therefore-color); }
+  .dup-result-box.found { border-left: 3px solid var(--but-color); }
+  .dup-result-heading {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 8px;
+  }
+  .dup-result-heading.clean { color: var(--therefore-color); }
+  .dup-result-heading.found { color: var(--but-color); }
+  .dup-result-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 0; border-bottom: 1px solid rgba(90,86,80,0.08);
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .dup-result-item:last-child { border-bottom: none; }
+  .dup-result-item .dup-title {
+    font-family: var(--font-display); font-style: italic; flex: 1;
+  }
+  .dup-result-item .dup-positions { font-size: 11px; color: var(--text-muted); flex-shrink: 0; }
+  .dup-result-close {
+    float: right; background: none; border: none; color: var(--text-muted);
+    cursor: pointer; font-size: 16px; padding: 0 4px; line-height: 1;
+  }
+  .dup-result-close:hover { color: var(--text-primary); }
+
+  .admin-search {
+    margin-bottom: 12px;
+  }
+  .admin-search input {
+    width: 100%; padding: 10px 14px; background: var(--surface2);
+    border: 1px solid rgba(90,86,80,0.2); border-radius: 8px;
+    color: var(--text-primary); font-family: var(--font-body); font-size: 13px;
+    outline: none;
+  }
+  .admin-search input:focus { border-color: var(--accent); }
+  .admin-search input::placeholder { color: var(--text-muted); }
+
+  .admin-list {
+    max-height: 500px; overflow-y: auto;
+    border: 1px solid rgba(90,86,80,0.12); border-radius: 8px;
+    background: var(--surface);
+  }
+  .admin-item {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(90,86,80,0.1);
+    transition: background 0.1s;
+  }
+  .admin-item:last-child { border-bottom: none; }
+  .admin-item:hover { background: rgba(94,155,230,0.02); }
+
+  .admin-item-tags {
+    display: flex; gap: 2px; flex-wrap: wrap; align-items: center;
+  }
+  .admin-item-tag {
+    background: none; border: none; cursor: pointer; font-size: 14px;
+    padding: 1px 3px; line-height: 1; transition: all 0.15s;
+    color: #7a756e; opacity: 0.7; border-radius: 3px;
+  }
+  .admin-item-tag:hover { opacity: 1; background: rgba(255,255,255,0.05); }
+  .admin-item-tag.on { opacity: 1; }
+  .admin-item-tag.on.star { color: #f0c040; }
+  .admin-item-tag.on.gem { color: #5ec4e6; }
+  .admin-item-tag.on.googly { color: #e6a05e; }
+  .admin-item-tag.on.deep { color: #a78bfa; }
+  .admin-item-tag.on.romantic { color: #f472b6; }
+  .admin-item-tag.on.clever { color: #34d399; }
+  .admin-item-tag.on.sad { color: #94a3b8; }
+  .admin-item-tag.on.brilliant { color: #fbbf24; }
+  .admin-item-tag.on.monthly { color: #38bdf8; }
+  .admin-item-tag.on.rhetorical { color: #c084fc; }
+
+  .admin-item-title-row {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .admin-item-num {
+    font-size: 11px; color: var(--text-muted); min-width: 28px;
+    text-align: right; flex-shrink: 0;
+  }
+  .admin-item-title {
+    font-family: var(--font-display); font-size: 16px;
+    font-style: italic; color: var(--text-primary); flex: 1;
+    word-break: break-word;
+  }
+  .admin-item-added {
+    font-size: 9px; color: var(--accent); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    background: rgba(94,155,230,0.1); padding: 2px 8px;
+    border-radius: 10px; flex-shrink: 0;
+  }
+
+  .admin-item-actions {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    padding-left: 38px;
+  }
+  .admin-item-del {
+    background: none; border: 1px solid rgba(224,124,90,0.2);
+    border-radius: 4px; color: var(--text-muted); cursor: pointer;
+    font-family: var(--font-body); font-size: 10px; font-weight: 600;
+    padding: 2px 8px; flex-shrink: 0; transition: all 0.1s;
+  }
+  .admin-item-del:hover { color: var(--but-color); background: rgba(224,124,90,0.1); border-color: rgba(224,124,90,0.4); }
+
+  .admin-item-edit-btn {
+    background: none; border: 1px solid rgba(90,86,80,0.25);
+    border-radius: 4px; color: var(--text-muted); cursor: pointer;
+    font-family: var(--font-body); font-size: 10px; font-weight: 600;
+    padding: 2px 8px; letter-spacing: 0.04em; flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .admin-item-edit-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .admin-edit-row {
+    display: none; padding: 10px 14px 10px 46px;
+    background: var(--surface2); border-bottom: 1px solid rgba(90,86,80,0.08);
+    gap: 8px; align-items: center;
+  }
+  .admin-edit-row.open { display: flex; }
+  .admin-edit-input {
+    flex: 1; padding: 8px 12px; background: var(--bg);
+    border: 1px solid rgba(90,86,80,0.2); border-radius: 6px;
+    color: var(--text-primary); font-family: var(--font-body); font-size: 14px;
+    outline: none;
+  }
+  .admin-edit-input:focus { border-color: var(--accent); }
+  .admin-edit-save {
+    padding: 8px 16px; border-radius: 6px; background: var(--accent);
+    border: none; cursor: pointer; font-family: var(--font-body);
+    font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .admin-edit-save:hover { box-shadow: 0 0 15px rgba(94,155,230,0.25); }
+  .admin-edit-cancel {
+    padding: 8px 12px; border-radius: 6px; background: none;
+    border: 1px solid rgba(90,86,80,0.25); cursor: pointer;
+    font-family: var(--font-body); font-size: 12px; font-weight: 600;
+    color: var(--text-muted); transition: all 0.15s;
+  }
+  .admin-edit-cancel:hover { border-color: var(--text-secondary); color: var(--text-secondary); }
+
+  /* Star in picker */
+  .picker-badges {
+    display: none; margin-top: 8px;
+    display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+  }
+  .picker-badge {
+    display: none; font-size: 13px; letter-spacing: 0.04em;
+    font-family: var(--font-body); font-weight: 600;
+    padding: 3px 12px; border-radius: 20px;
+  }
+  .picker-badge.visible { display: inline-block; }
+  .picker-badge.star { color: #f0c040; background: rgba(240,192,64,0.1); }
+  .picker-badge.gem { color: #5ec4e6; background: rgba(94,196,230,0.1); }
+  .picker-badge.googly { color: #e6a05e; background: rgba(230,160,94,0.1); }
+  .picker-badge.deep { color: #a78bfa; background: rgba(167,139,250,0.1); }
+  .picker-badge.romantic { color: #f472b6; background: rgba(244,114,182,0.1); }
+  .picker-badge.clever { color: #34d399; background: rgba(52,211,153,0.1); }
+  .picker-badge.sad { color: #94a3b8; background: rgba(148,163,184,0.1); }
+  .picker-badge.brilliant { color: #fbbf24; background: rgba(251,191,36,0.12); }
+  .picker-badge.monthly { color: #38bdf8; background: rgba(56,189,248,0.1); }
+  .picker-badge.rhetorical { color: #c084fc; background: rgba(192,132,252,0.1); }
+
+  /* Badges in modal & history */
+  .star-badge { color: #f0c040; font-size: 13px; flex-shrink: 0; }
+  .gem-badge { color: #5ec4e6; font-size: 13px; flex-shrink: 0; }
+  .googly-badge { font-size: 13px; flex-shrink: 0; }
+
+  /* Picker button row */
+  .picker-btn-row {
+    display: flex; justify-content: center; gap: 10px;
+    flex-wrap: wrap; margin-top: 6px;
+  }
+
+  /* Designation filter modal */
+  .filter-modal-tabs {
+    display: flex; border-bottom: 1px solid rgba(90,86,80,0.15);
+    padding: 0; flex-shrink: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  .filter-tab {
+    flex: 0 0 auto; padding: 10px 12px; background: none; border: none;
+    border-bottom: 2px solid transparent;
+    font-family: var(--font-body); font-size: 12px; font-weight: 600;
+    color: var(--text-muted); cursor: pointer; text-align: center;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .filter-tab:hover { color: var(--text-secondary); }
+  .filter-tab.active { color: var(--text-primary); border-bottom-color: var(--accent); }
+  .filter-empty {
+    padding: 40px 24px; text-align: center; font-size: 14px;
+    color: var(--text-muted); font-style: italic;
+  }
+
+  /* Draw by Tag modal */
+  .draw-tag-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; padding: 20px;
+  }
+  .draw-tag-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 16px; border-radius: 10px;
+    background: var(--surface2); border: 1px solid rgba(90,86,80,0.15);
+    cursor: pointer; font-family: var(--font-body); font-size: 13px;
+    font-weight: 600; color: var(--text-secondary); transition: all 0.15s;
+    text-align: left;
+  }
+  .draw-tag-btn:hover { border-color: var(--accent); color: var(--text-primary); background: rgba(94,155,230,0.05); }
+  .draw-tag-btn .tag-emoji { font-size: 20px; flex-shrink: 0; }
+  .draw-tag-btn .tag-info { display: flex; flex-direction: column; }
+  .draw-tag-btn .tag-name { line-height: 1.2; }
+  .draw-tag-btn .tag-count { font-size: 10px; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+  .draw-tag-btn.empty { opacity: 0.35; cursor: default; }
+  .draw-tag-btn.empty:hover { border-color: rgba(90,86,80,0.15); color: var(--text-secondary); background: var(--surface2); }
+  @media (max-width: 480px) { .draw-tag-grid { grid-template-columns: 1fr; } }
+
+  /* Top 20 admin section */
+  .admin-top20-section {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid rgba(90,86,80,0.15);
+  }
+  .admin-top20-section h4 {
+    font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .admin-top20-section .sub {
+    font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;
+  }
+  .top20-empty {
+    font-size: 13px; color: var(--text-muted); font-style: italic;
+    padding: 16px 0; text-align: center;
+  }
+  .top20-list {
+    border: 1px solid rgba(90,86,80,0.12); border-radius: 8px;
+    background: var(--surface); overflow: hidden;
+  }
+  .top20-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(90,86,80,0.08);
+    transition: background 0.1s;
+  }
+  .top20-item:last-child { border-bottom: none; }
+  .top20-item:hover { background: rgba(94,155,230,0.03); }
+  .top20-rank {
+    font-size: 13px; font-weight: 800; color: var(--accent);
+    min-width: 24px; text-align: right; flex-shrink: 0;
+  }
+  .top20-title {
+    font-family: var(--font-display); font-size: 14px;
+    font-style: italic; color: var(--text-secondary); flex: 1;
+    word-break: break-word;
+  }
+  .top20-arrows { display: flex; flex-direction: column; gap: 1px; flex-shrink: 0; }
+  .top20-arrow {
+    background: none; border: none; color: var(--text-muted);
+    cursor: pointer; font-size: 11px; padding: 0 4px; line-height: 1.2;
+    transition: color 0.1s;
+  }
+  .top20-arrow:hover { color: var(--accent); }
+  .top20-remove {
+    background: none; border: none; color: var(--text-muted);
+    cursor: pointer; font-size: 14px; padding: 2px 6px; line-height: 1;
+    transition: color 0.1s;
+  }
+  .top20-remove:hover { color: var(--but-color); }
+
+  .admin-item-top20-btn {
+    background: none; border: 1px solid rgba(94,155,230,0.2);
+    border-radius: 4px; color: var(--text-muted); cursor: pointer;
+    font-family: var(--font-body); font-size: 10px; font-weight: 600;
+    padding: 2px 7px; letter-spacing: 0.04em; flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .admin-item-top20-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .admin-item-top20-btn.in-list { border-color: rgba(94,155,230,0.4); color: var(--accent); background: rgba(94,155,230,0.08); }
+
+  /* Top 20 Modal (user) */
+  .top20-modal-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 24px; border-bottom: 1px solid rgba(90,86,80,0.08);
+    cursor: pointer; transition: background 0.12s;
+  }
+  .top20-modal-item:last-child { border-bottom: none; }
+  .top20-modal-item:hover { background: rgba(94,155,230,0.06); }
+  .top20-modal-rank {
+    font-size: 14px; font-weight: 800; color: var(--accent);
+    min-width: 28px; text-align: right; flex-shrink: 0;
+  }
+  .top20-modal-title {
+    font-family: var(--font-display); font-size: 16px;
+    font-style: italic; color: var(--text-secondary);
+    transition: color 0.12s; flex: 1;
+  }
+  .top20-modal-item:hover .top20-modal-title { color: var(--text-primary); }
+  .top20-modal-star { color: #f0c040; font-size: 13px; flex-shrink: 0; }
+
+  .admin-toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff; padding: 10px 24px;
+    border-radius: 50px; font-family: var(--font-body); font-size: 13px;
+    font-weight: 700; z-index: 2000; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .admin-toast.show { opacity: 1; }
+
+  .admin-pw-section {
+    margin-top: 30px; padding-top: 24px;
+    border-top: 1px solid rgba(90,86,80,0.15);
+  }
+  .admin-pw-section h4 {
+    font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .admin-pw-section p {
+    font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;
+  }
+
+  /* Explanation - Picker */
+  .explanation-toggle {
+    margin-top: 16px; padding: 8px 22px; border-radius: 50px;
+    background: transparent; border: 1px solid rgba(94,155,230,0.3);
+    cursor: pointer; font-family: var(--font-body); font-size: 12px;
+    font-weight: 600; color: var(--accent); letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+  .explanation-toggle:hover { background: rgba(94,155,230,0.08); border-color: rgba(94,155,230,0.5); }
+  .explanation-box {
+    display: none; max-width: 540px; margin: 16px auto 0;
+    text-align: left; padding: 18px 22px;
+    background: var(--surface); border: 1px solid rgba(94,155,230,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    animation: explFadeIn 0.25s ease;
+  }
+  .explanation-box.visible { display: block; }
+  @keyframes explFadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .explanation-label {
+    font-size: 10px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 8px;
+  }
+  .explanation-text {
+    font-size: 14px; color: var(--text-secondary); line-height: 1.7;
+    font-style: italic;
+  }
+  .explanation-text.placeholder { color: var(--text-muted); }
+
+  /* Explanation - Admin */
+  .admin-item-explain-btn {
+    background: none; border: 1px solid rgba(94,155,230,0.25);
+    border-radius: 4px; color: var(--accent); cursor: pointer;
+    font-family: var(--font-body); font-size: 10px; font-weight: 600;
+    padding: 2px 8px; letter-spacing: 0.04em; flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .admin-item-explain-btn:hover { background: rgba(94,155,230,0.08); }
+  .admin-item-explain-btn.has-text { border-color: rgba(106,184,154,0.4); color: var(--therefore-color); }
+  .admin-explain-editor {
+    display: none; padding: 10px 14px 14px 46px;
+    background: var(--surface2); border-bottom: 1px solid rgba(90,86,80,0.08);
+  }
+  .admin-explain-editor.open { display: block; }
+  .admin-explain-textarea {
+    width: 100%; padding: 10px 12px; min-height: 70px;
+    background: var(--bg); border: 1px solid rgba(90,86,80,0.2);
+    border-radius: 6px; color: var(--text-primary); font-family: var(--font-body);
+    font-size: 13px; line-height: 1.6; resize: vertical; outline: none;
+  }
+  .admin-explain-textarea:focus { border-color: var(--accent); }
+  .admin-explain-textarea::placeholder { color: var(--text-muted); }
+  .admin-explain-save {
+    margin-top: 8px; padding: 6px 18px; border-radius: 6px;
+    background: var(--accent); border: none; cursor: pointer;
+    font-family: var(--font-body); font-size: 12px; font-weight: 700;
+    color: #fff; transition: all 0.15s;
+  }
+  .admin-explain-save:hover { box-shadow: 0 0 15px rgba(94,155,230,0.25); }
+
+  .footer { text-align: center; padding: 0 20px 30px; }
+  .footer-text { font-size: 11px; color: var(--text-muted); letter-spacing: 0.1em; }
+
+  @media (max-width: 680px) {
+    .map2d-layout, .map3d-layout { flex-direction: column; }
+    .map2d-verses, .map2d-chorus-col, .map3d-chain, .map3d-chorus-col { flex: 1 1 100%; }
+    .header h1 { font-size: 26px; }
+    .picker-title { font-size: 28px; }
+    .att { font-size: 17px; }
+    .tab-btn { padding: 8px 14px; font-size: 12px; }
+    #map2d-canvas, #map3d-canvas { display: none; }
+    .chorus-card-body { padding-left: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">✺&ensp;Songwriting Breakthroughs&ensp;✺</div>
+  <h1>Song Title Workshop</h1>
+  <div class="header-sub">Pick a title, then explore song maps and chorus forms</div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="picker">Title Picker</button>
+  <button class="tab-btn" data-tab="map2d">2D Song Map</button>
+  <button class="tab-btn" data-tab="map3d">3D Song Map</button>
+  <button class="tab-btn" data-tab="chorus">Chorus Forms</button>
+  <button class="lock-btn" data-tab="admin" title="Manage Titles (locked)">&#x1F512; Admin</button>
+</div>
+
+<div class="active-title-bar" id="activeTitleBar">
+  <div class="active-title-inner">
+    <div class="atl">Active Title</div>
+    <div class="att" id="activeTitleText"></div>
+    <div class="atn" id="activeTitleNum"></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- PICKER -->
+  <div class="tab-panel active" id="panel-picker" style="text-align:center;">
+    <div class="picker-display">
+      <div id="pickerNumber" class="picker-number" style="display:none;"></div>
+      <div id="pickerTitle" class="picker-title" style="display:none;"></div>
+      <div id="pickerBadges" style="display:none;margin-top:8px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <span id="badgeStar" class="picker-badge star">★ Used in a song</span>
+        <span id="badgeGem" class="picker-badge gem">💎 Hidden gem</span>
+        <span id="badgeGoogly" class="picker-badge googly">🤪 Off the wall</span>
+        <span id="badgeDeep" class="picker-badge deep">🧐 Deep</span>
+        <span id="badgeRomantic" class="picker-badge romantic">❤️ Romantic</span>
+        <span id="badgeClever" class="picker-badge clever">😎 Clever Wordplay</span>
+        <span id="badgeSad" class="picker-badge sad">😢 Sad</span>
+        <span id="badgeBrilliant" class="picker-badge brilliant">🤩 Brilliant</span>
+        <span id="badgeMonthly" class="picker-badge monthly">📅 Monthly Pick</span>
+        <span id="badgeRhetorical" class="picker-badge rhetorical">❓ Rhetorical Question</span>
+      </div>
+      <div id="pickerPlaceholder" class="picker-placeholder">Press the button to draw a title</div>
+    </div>
+    <button class="draw-btn" id="drawBtn" onclick="pickRandom()">Draw a Shane Title</button>
+    <br>
+    <button class="explanation-toggle" id="explToggle" onclick="toggleExplanation()" style="display:none;">Show Shane's Insight</button>
+    <div class="explanation-box" id="explBox">
+      <div class="explanation-label">Shane's Insight</div>
+      <div class="explanation-text" id="explText"></div>
+    </div>
+    <div class="picker-btn-row">
+      <button class="view-all-btn" onclick="openTop20Modal()">Shane's Top 20</button>
+      <button class="view-all-btn" onclick="openFilterModal()">Browse by Tag</button>
+      <button class="view-all-btn" onclick="openDrawByTagModal()">Draw by Tag</button>
+      <button class="view-all-btn" onclick="openModal()">View All Titles</button>
+      <button class="view-all-btn" onclick="downloadPDF()" style="border-color:rgba(94,155,230,0.5);">⬇ Download PDF</button>
+    </div>
+    <div id="historySection" class="history" style="display:none;">
+      <div class="history-heading">Previously Drawn</div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- 2D MAP -->
+  <div class="tab-panel" id="panel-map2d">
+    <div class="section-head"><h2>Song Map in 2D</h2></div>
+    <div class="section-sub">Chapter 6 — Each verse colors the chorus differently from an independent angle</div>
+    <div class="section-desc">
+      Each verse approaches the chorus from a <span class="hl">different perspective</span>.
+      Verse order is interchangeable. Write the concept for each verse — what unique angle does it bring to the title?
+    </div>
+    <div style="position:relative; min-height:300px;">
+      <canvas id="map2d-canvas"></canvas>
+      <div class="map2d-layout" id="map2dLayout">
+        <div class="map2d-verses" id="map2dVerses"></div>
+        <div class="map2d-chorus-col">
+          <div class="chorus-block" id="map2dChorus">
+            <div class="chorus-label">Chorus</div>
+            <div class="chorus-title-text" id="map2dChorusTitle">Pick a title above</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D MAP -->
+  <div class="tab-panel" id="panel-map3d">
+    <div class="section-head"><h2>Song Map in 3D</h2></div>
+    <div class="section-sub">Chapter 7 — Verses build on each other using the But/Therefore method</div>
+    <div class="section-desc">
+      In a 3D song, each verse <span class="hl">directly influences</span> the next via
+      <span style="color:var(--but-color);"> "But"</span> (tension/conflict) or
+      <span style="color:var(--therefore-color);"> "Therefore"</span> (resolution). Click the connector labels to toggle between them.
+    </div>
+    <div style="position:relative; min-height:300px;">
+      <canvas id="map3d-canvas"></canvas>
+      <div class="map3d-layout">
+        <div class="map3d-chain" id="map3dChain"></div>
+        <div class="map3d-chorus-col">
+          <div class="chorus-block" id="map3dChorus">
+            <div class="chorus-label">Chorus / Refrain</div>
+            <div class="chorus-title-text" id="map3dChorusTitle">Pick a title above</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHORUS FORMS -->
+  <div class="tab-panel" id="panel-chorus">
+    <div class="section-head"><h2>Chorus Form Suggestions</h2></div>
+    <div class="section-sub">Chapter 5 — Title/hook placement creates prosody in your chorus</div>
+    <div id="chorusDesc" class="card-prose"></div>
+    <div id="chorusCards"></div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="tab-panel" id="panel-admin">
+    <!-- Gate (PIN entry) -->
+    <div id="adminGate" class="admin-gate">
+      <div class="admin-gate-icon">&#x1F512;</div>
+      <div class="section-head"><h2>Manage Titles</h2></div>
+      <p>This area is locked. Enter your 4-digit code to add, remove, or manage titles on the list.</p>
+      <div class="pin-row">
+        <input type="tel" class="pin-input" id="pinInput" placeholder="● ● ● ●" maxlength="4" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4);if(this.value.length===4)tryUnlock()" onkeydown="if(event.key==='Enter')tryUnlock()">
+        <button class="pin-submit" onclick="tryUnlock()">Unlock</button>
+      </div>
+      <div class="pin-error" id="pinError">Incorrect code. Try again.</div>
+      <div style="margin-top:24px;">
+        <button class="admin-small-btn" onclick="openSetPW()" id="setPwBtn">Set / Change Code</button>
+      </div>
+      <div id="setPwArea" style="display:none; margin-top:16px;">
+        <p style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">Choose a 4-digit code:</p>
+        <div class="pin-row">
+          <input type="tel" class="pin-input" id="newPwInput" placeholder="● ● ● ●" maxlength="4" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')savePW()">
+          <button class="pin-submit" onclick="savePW()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unlocked admin area -->
+    <div id="adminInner" class="admin-inner" style="display:none;">
+      <div class="admin-header-row">
+        <h3>&#x1F513; Manage Titles</h3>
+        <span class="admin-count" id="adminCount"></span>
+        <button class="admin-lock-btn" onclick="lockAdmin()">Lock &amp; Exit</button>
+      </div>
+
+      <!-- Add new title -->
+      <div class="admin-add-row">
+        <input type="text" class="admin-add-input" id="adminAddInput" placeholder="Type a new title..." onkeydown="if(event.key==='Enter')addNewTitle()">
+        <button class="admin-add-btn" onclick="addNewTitle()">+ Add</button>
+      </div>
+
+      <!-- Actions -->
+      <div class="admin-actions-row">
+        <button class="admin-small-btn" onclick="exportTitles()">Export List</button>
+        <button class="admin-small-btn" onclick="document.getElementById('importFile').click()">Import List</button>
+        <input type="file" id="importFile" accept=".txt,.csv" style="display:none;" onchange="importTitles(event)">
+        <button class="admin-small-btn danger" onclick="resetToOriginal()">Reset to Original 254</button>
+        <button class="admin-small-btn" onclick="checkDuplicates()">Check Duplicates</button>
+        <button class="admin-small-btn" onclick="downloadPDF()">⬇ Download PDF</button>
+      </div>
+
+      <!-- Duplicates result -->
+      <div id="dupResult" style="display:none;"></div>
+
+      <!-- Search to Edit -->
+      <div class="admin-search">
+        <div style="font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px;">Search to Edit</div>
+        <input type="text" id="adminSearchInput" placeholder="Type a title name to find it..." oninput="renderAdminList()">
+      </div>
+
+      <!-- Title list -->
+      <div class="admin-list" id="adminList"></div>
+
+      <!-- Top 20 Management -->
+      <div class="admin-top20-section">
+        <h4>Shane's Top 20</h4>
+        <div class="sub">Your favorite titles, ranked. Add titles from the list above using the "20" button, then reorder here.</div>
+        <div id="adminTop20List"></div>
+      </div>
+
+      <!-- Change code -->
+      <div class="admin-pw-section">
+        <h4>Change Code</h4>
+        <p>Update the 4-digit code used to access this admin area.</p>
+        <div class="pin-row">
+          <input type="tel" class="pin-input" id="changePwInput" placeholder="● ● ● ●" maxlength="4" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)" onkeydown="if(event.key==='Enter')changePW()">
+          <button class="pin-submit" onclick="changePW()">Update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer"><div class="footer-text">✺&ensp;Shane Adams Music&ensp;✺&ensp;&ensp;v2.2</div></div>
+
+<div class="admin-toast" id="adminToast"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div style="display:flex;align-items:baseline;"><h2>All Titles</h2><span class="modal-count" id="modalCount"></span></div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-search"><input type="text" id="modalSearchInput" placeholder="Search titles..." oninput="filterModalList()"></div>
+    <div class="modal-list" id="modalList"></div>
+  </div>
+</div>
+
+<!-- TOP 20 MODAL -->
+<div class="modal-overlay" id="top20ModalOverlay" onclick="if(event.target===this)closeTop20Modal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Shane's Top 20</h2>
+      <button class="modal-close" onclick="closeTop20Modal()">×</button>
+    </div>
+    <div class="modal-list" id="top20ModalList" style="padding:4px 0;"></div>
+  </div>
+</div>
+
+<!-- DESIGNATION FILTER MODAL -->
+<div class="modal-overlay" id="filterModalOverlay" onclick="if(event.target===this)closeFilterModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Browse by Tag</h2>
+      <button class="modal-close" onclick="closeFilterModal()">×</button>
+    </div>
+    <div class="filter-modal-tabs" style="flex-wrap:wrap;">
+      <button class="filter-tab active" data-filter="star" onclick="setFilterTab('star')">★ Used</button>
+      <button class="filter-tab" data-filter="gem" onclick="setFilterTab('gem')">💎 Gems</button>
+      <button class="filter-tab" data-filter="googly" onclick="setFilterTab('googly')">🤪 Wild</button>
+      <button class="filter-tab" data-filter="deep" onclick="setFilterTab('deep')">🧐 Deep</button>
+      <button class="filter-tab" data-filter="romantic" onclick="setFilterTab('romantic')">❤️ Love</button>
+      <button class="filter-tab" data-filter="clever" onclick="setFilterTab('clever')">😎 Clever Wordplay</button>
+      <button class="filter-tab" data-filter="sad" onclick="setFilterTab('sad')">😢 Sad</button>
+      <button class="filter-tab" data-filter="brilliant" onclick="setFilterTab('brilliant')">🤩 Brilliant</button>
+      <button class="filter-tab" data-filter="monthly" onclick="setFilterTab('monthly')">📅 Monthly</button>
+      <button class="filter-tab" data-filter="rhetorical" onclick="setFilterTab('rhetorical')">❓ Question</button>
+    </div>
+    <div class="modal-list" id="filterModalList" style="padding:4px 0;"></div>
+  </div>
+</div>
+
+<!-- DRAW BY TAG MODAL -->
+<div class="modal-overlay" id="drawTagModalOverlay" onclick="if(event.target===this)closeDrawByTagModal()">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header">
+      <h2>Draw by Tag</h2>
+      <button class="modal-close" onclick="closeDrawByTagModal()">×</button>
+    </div>
+    <div style="padding:10px 20px 4px;font-size:12px;color:var(--text-secondary);">Pick a tag to randomly draw a title from that category.</div>
+    <div class="draw-tag-grid" id="drawTagGrid"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script>
+const ORIGINAL_SONGS=["I'm So Many Almost Things","All That's Left of You","I Love Whatever Is Wrong With You","Content Content","Why Not Me","Melts In My Hands","(At Least) I Tried","Never Had a Chance","Silver Dagger","I've Met People in Love","Charm Offensive","Saturday Morning Cartoons","Friends With Benefits","Maybe Next Year","Beautiful Melancholy","The Song Writes You/Me","You Misspelled Love","Today Years Old","Easier Said Than None","Tonight I'm Drowning","(It Was) The Least That I Could Do","(You Do Everything In) Sharpie","Live More Than You Work","Less Than Nothing","The Hero in the Mirror","All In My Head","First Last Call","Jesus, Save Me From Myself","Halfway's a Start","The Only Thing I Ever Wanted Was to Be the One You Haunted","Make Me Fall In Love","Hoping Against Hope","Drink this Place Down","Dementia Adventure","See You Tonight","Somebody's Somebody","What's One More Thing","Arrive","I'm Going to Miss You From Over Here","Everyone Has a Chapter They Don't Read Out Loud","Put Some Party in that Body","Prayed It's the End of the War","You Can't Spell Hurt Without Her","Notes and Quotes and Rootbeer Floats","Ballast Stone","Aftermath Ashes","My, Oh My, Miss Maya","Why'd You Have to Kiss Me Like That","Face Value","Why, Why Now","Necessary Unnecessary","Maelstrom","How Much Time Do You Have","Best Thing I Never Did","Diacobe","We All Lie Now and Then","Do Not Resuscitate","Being Gray","Becoming Gray","The Opposite of Gray","Hush Little Baby Hush","If You Think I Need You, You're Mistaken","Long Live the King","Faster, Faster, Until the Thrill of Speed Overcomes the Fear of Death","Consensual Cry","Or Should I Not","Let Me Be Your Lightning in a Bottle","Act Your Rage","Now and Again","Until It Wasn't","Masterpiece or Disasterpiece","The Persistence of Vision","Things I Didn't Say","Set Myself on Fire to Keep You Warm","Yes, But No","Blood on the Tattoo","And All I Have To Do Is Fall","Having a Day","I Want to Be the Only One","I Want to Try You On","Midnight Moonlight","Where Memories Go","The Day Tomorrow Began","You Remind Me of You","I Was Wrong About You","A Shadow In a Foggy Sky","The Front of a Moment","Let Me Do the Talking","A Murder of Crows","Don't Come Back","The Last Thing I Want to Do Is Hurt You (but It's Still on My List)","Kool Aide House","Somewhere Betwixt Caliente and Alamo","Fall In Love With Me, But Not Yet","Perfectly Fine","I Didn't Read It, But I Read What It's About","Disappointed","Why Did You Have to Go So Soon","The Upside of Being Down","We're All Nobody to Somebody","A Better Good Enough","I Loved You Once","You're the Lightning In My Rain","If You're Going Through Hell, Keep Going","It Doesn't Hurt Yet","Hello, Hell No","Wood Glue and Drywall Screw","In So Many Words","I Wanted to Be Your Rhyme","I Hate to Love","The Sailing Stones","Warming My Hands on Bridges I've Burned","I Remember When That Was Mine","The Lie That Led Me Back to You","You Don't Remember Things Like Me","Just Because I Love You, Doesn't Mean I Like You","Self-ish","Arsenic Is Not a Flavor","I Left Driving","What Would a Bad Man Do?","There's a Girl Behind Every Song","I've Gotten So Good at Being Lonely","Ordinary Extraordinary","Falling Feels Like Flying","Streets Gotta Eat","And Just Like That","Benshi","Wall or Waltz","Whatever You Do","I Can't Wait To Do This Ten Years Ago","Two Way Mirror","You Can't See the Light In the Darkness","At the Risk of Being Sincere","Never Miss a Good Chance to Shut Up","You Have Every Right to Go Insane, Just Come Back","The Storm Before the Calm","Places I No Longer Go","She Means Nothing to Me, Just Like You","There is Only One Song (and It's You)","You Say You Love Me Like You're Saying Goodbye","It's Not Your Birthday","Mosaic","I Used To, I Still Do, but I Used To, Too","I'd Rather Be Kissed by a Fool, than Fooled by a Kiss","(A Lot Can Happen) Between Now and Never","You Never Know","Canopy Shyness","This Is Not About You","The Speed of Gravity","You Don't Get Me","Designated Driver","You Are the Because","You Can't Make a Comeback If You've Never Left","I'm Just Gonna Not","Bring Me a Rose in Winter Time","Big Square States","Getting Over Some Things","Nobody Breaks Your Heart Like a Song","The Last First Time","My Favorite Goodbye","I Used to be Indecisive, But Now I'm Not So Sure","The Love Song Lied","I Was Already Waiting (For You)","Love, You Shouldn't Lie to Me","Callisto","It's Easier To Say That I Did","If I Were You","You Can't Write Tears","The Careful Daredevil","I Forgot I'm Not In Love With You","You Kiss Like an Old Love Song","I Close When I Open Up","I'm Etch-A-Sketched","When the Story Opens Its Eyes","Maybe Ain't Yes","I Didn't Say It Was Your Fault, I Said I Was Blaming You","I Love the Lie","I Miss You Like October","You Made Me Feel Like a Stranger, So I Became One","Blood on the Flower","Hell or High Water","I'm Allowed to Have a Sad","Fineapple","It Mattered Then","Nothing Hurts More than an Old Girlfriend's Number","Prison of Belief","Bangover","Fishtail","A Shadow in Darkness","I Don't","When the Compass Lies","Once Again for the First Time","Never, Never Forget","It Doesn't Mean It's Right","Every Day is Better than the Next","The Souvenir of Thunder","How's That Going for You","I'm Sorry but I Lost the Song","Please Don't Take This the Wrong Way, But I Love You","Don't Look at Me In That Tone Of Voice","You're Sophisticated, I Ain't","Thanks For Asking, But No","This Used to Be My Favorite Song","Who Knows","Later","4 AM-er","My North Star","Lied for The Very Best Reason","C'mon Snake, Let's Rattle","Albatross","I Know You Do, I Know You Don't, I Know You Can, I Know You Won't","A Million Little Things","Hot Mess Express","Not Everyone Is Me","(That's) All I Need to Know","A Likely Story","Things I Left Along the Way","I'm A Dime, You're a Diamond","Every Diamond Needs a Dime","Go To Hell, You Can't Unring That Bell","There's A Full Moon in The Power Lines Tonight","Book of Poems","Get Out","Under a Heart-Shaped Moon","Prior","One is None","Who's Who in the Zoo","Kindle an Old Flame","Queen Machine","A Good Time","Believe Half of What You See","Old Enough to Know, but Didn't Do Better","Diddlysquat","Now I Have a Reason","Pickpocket","No Way Out But the Hard Way","Love in the Pain, Pain in the Love","Fire Water and the Farmer's Daughter","If I Agreed with You, We'd Both Be Wrong","You're Never Too Old to Learn Something Stupid","A Song Rememberer","How Do I Get Here From There","Remember When, Is the Lowest Form of Conversation","I Traveled Through Madness to Find Me","The Wind Between the Stars","Learning How to Fall","Sitting Down for a Standing Ovation","Immortal Duet","Burn Through the Burn Out","Another Fine Mess","Devastating","You Are a Song"];
+
+/* Load songs from localStorage or use originals */
+let SONGS;
+try {
+  const saved = localStorage.getItem('stw_songs');
+  SONGS = saved ? JSON.parse(saved) : [...ORIGINAL_SONGS];
+} catch(e) { SONGS = [...ORIGINAL_SONGS]; }
+function saveSongs(){ try{localStorage.setItem('stw_songs',JSON.stringify(SONGS));}catch(e){} }
+
+/* Track which titles were added by the user */
+let addedTitles;
+try {
+  const savedAdded = localStorage.getItem('stw_added');
+  addedTitles = savedAdded ? new Set(JSON.parse(savedAdded)) : new Set();
+} catch(e) { addedTitles = new Set(); }
+function saveAdded(){ try{localStorage.setItem('stw_added',JSON.stringify([...addedTitles]));}catch(e){} }
+
+/* Explanations storage */
+let explanations;
+try {
+  const savedExpl = localStorage.getItem('stw_explanations');
+  explanations = savedExpl ? JSON.parse(savedExpl) : {};
+} catch(e) { explanations = {}; }
+function saveExplanations(){ try{localStorage.setItem('stw_explanations',JSON.stringify(explanations));}catch(e){} }
+
+/* Starred (used in a song) storage */
+let starredTitles;
+try {
+  const savedStarred = localStorage.getItem('stw_starred');
+  starredTitles = savedStarred ? new Set(JSON.parse(savedStarred)) : new Set();
+} catch(e) { starredTitles = new Set(); }
+function saveStarred(){ try{localStorage.setItem('stw_starred',JSON.stringify([...starredTitles]));}catch(e){} }
+
+/* Gem (hidden gem) storage */
+let gemTitles;
+try {
+  const savedGem = localStorage.getItem('stw_gems');
+  gemTitles = savedGem ? new Set(JSON.parse(savedGem)) : new Set();
+} catch(e) { gemTitles = new Set(); }
+function saveGems(){ try{localStorage.setItem('stw_gems',JSON.stringify([...gemTitles]));}catch(e){} }
+
+/* Googly (off the wall) storage */
+let googlyTitles;
+try {
+  const savedGoogly = localStorage.getItem('stw_googly');
+  googlyTitles = savedGoogly ? new Set(JSON.parse(savedGoogly)) : new Set();
+} catch(e) { googlyTitles = new Set(); }
+function saveGoogly(){ try{localStorage.setItem('stw_googly',JSON.stringify([...googlyTitles]));}catch(e){} }
+
+/* Deep titles */
+let deepTitles;
+try { const s=localStorage.getItem('stw_deep'); deepTitles=s?new Set(JSON.parse(s)):new Set(); } catch(e){deepTitles=new Set();}
+function saveDeep(){try{localStorage.setItem('stw_deep',JSON.stringify([...deepTitles]));}catch(e){}}
+
+/* Romantic titles */
+let romanticTitles;
+try { const s=localStorage.getItem('stw_romantic'); romanticTitles=s?new Set(JSON.parse(s)):new Set(); } catch(e){romanticTitles=new Set();}
+function saveRomantic(){try{localStorage.setItem('stw_romantic',JSON.stringify([...romanticTitles]));}catch(e){}}
+
+/* Clever titles */
+let cleverTitles;
+try { const s=localStorage.getItem('stw_clever'); cleverTitles=s?new Set(JSON.parse(s)):new Set(); } catch(e){cleverTitles=new Set();}
+function saveClever(){try{localStorage.setItem('stw_clever',JSON.stringify([...cleverTitles]));}catch(e){}}
+
+/* Sad titles */
+let sadTitles;
+try { const s=localStorage.getItem('stw_sad'); sadTitles=s?new Set(JSON.parse(s)):new Set(); } catch(e){sadTitles=new Set();}
+function saveSad(){try{localStorage.setItem('stw_sad',JSON.stringify([...sadTitles]));}catch(e){}}
+
+/* Brilliant titles */
+let brilliantTitles;
+try { const s=localStorage.getItem('stw_brilliant'); brilliantTitles=s?new Set(JSON.parse(s)):new Set(); } catch(e){brilliantTitles=new Set();}
+function saveBrilliant(){try{localStorage.setItem('stw_brilliant',JSON.stringify([...brilliantTitles]));}catch(e){}}
+
+/* Monthly picks */
+let monthlyTitles;
+try { const s=localStorage.getItem('stw_monthly'); monthlyTitles=s?new Set(JSON.parse(s)):new Set(); } catch(e){monthlyTitles=new Set();}
+function saveMonthly(){try{localStorage.setItem('stw_monthly',JSON.stringify([...monthlyTitles]));}catch(e){}}
+
+/* Rhetorical question titles */
+let rhetoricalTitles;
+try { const s=localStorage.getItem('stw_rhetorical'); rhetoricalTitles=s?new Set(JSON.parse(s)):new Set(); } catch(e){rhetoricalTitles=new Set();}
+function saveRhetorical(){try{localStorage.setItem('stw_rhetorical',JSON.stringify([...rhetoricalTitles]));}catch(e){}}
+
+/* Top 20 storage */
+let top20;
+try {
+  const savedTop20 = localStorage.getItem('stw_top20');
+  top20 = savedTop20 ? JSON.parse(savedTop20) : [];
+} catch(e) { top20 = []; }
+function saveTop20(){ try{localStorage.setItem('stw_top20',JSON.stringify(top20));}catch(e){} }
+
+const CHORUS_FORMS=[
+  {pattern:"~~~T",label:"Title Last",
+   description:"The swing lines build toward the title in the final, resolving position.",
+   bookDesc:"One of the most common chorus forms. The swing lines set up or lead to the last important line. You could use this for somebody that overcame something at the end, didn't realize something until too late, waited too long to make a choice, or things turned out okay. Maybe the character is a punchline (which comes at the end of a joke) in a relationship. Or maybe they are at the bottom of a problem. Imagine writing about a shy character — putting the title at the end shows just how introverted they are, like they are hiding behind all the other lines.",
+   storyFit:["Overcame something at the end","Delayed realization","Waited too long to make a choice","Things turned out okay","Character is a punchline","At the bottom of a problem","Shy / hiding behind the other lines"],
+   prosodyTips:["Melody ascending into the final T line mirrors arrival or breakthrough","Slower lyric speed on the title line adds weight and finality","A minor-to-major chord shift arriving at the title reinforces resolution"],
+   examples:["\"Everybody Talks\" — Neon Trees: a rumor starts as a whisper and ends with everyone talking — the title lands at the end, when everybody is talking","\"Better Dig Two\" — The Band Perry: a fantastic ~T version, the grave as a final resting place","\"Barracuda\" — Heart: the barracuda hiding in the bottom of the weeds"]},
+
+  {pattern:"T~~~",label:"Title First",
+   description:"The title hits immediately with maximum primacy impact, then the swing lines elaborate.",
+   bookDesc:"The opening position gives your title tremendous impact. Use this form to show power. What if the shy person from the ~~~T form decided today's the day to confess their undying love? Or what if it is about always being the first one hurt in a relationship, or the first to leave, or the first to fall in love, or having one barrier or obstacle to what you want. Maybe the lyric is about the one thing holding everything else together, or the start of a new relationship, or new phase of life.",
+   storyFit:["Power / boldness","First one hurt / first to leave","First to fall in love","One barrier or obstacle","The one thing holding everything together","Start of a new relationship or phase of life"],
+   prosodyTips:["Set the T line on the highest melodic note — front-loading both position and pitch reinforces dominance","Try a loud dynamic on the title, then pull back for the swing lines to create contrast","A faster tempo can amplify the urgency of leading with the hook"],
+   examples:["\"Royals\" — Lorde: royals/rich people are at the front of everything, at the forefront of her fantasy life","\"Candle in the Wind\" — Elton John: depicts Marilyn Monroe as a singular figure lost suddenly"]},
+
+  {pattern:"T~~T",label:"Bookend",
+   description:"The title occupies both the strongest positions (first and last), leaving an open space in the middle.",
+   bookDesc:"A powerful form using the title/hook in both the opening and closing lines. This could represent a long-distance relationship, or two people that have grown apart. It could be losing something important only to find it in the end. Maybe an emotional chasm is being crossed or the song lyric is about reuniting. This form wonderfully represents the position of thumbs texting on either side of a smartphone.",
+   storyFit:["Long-distance relationship","Two people grown apart","Losing something then finding it again","Emotional chasm being crossed","Reuniting","Messaging / texting back and forth"],
+   prosodyTips:["Contrasting melody shapes for the two T lines — ascending then descending — mirrors departure and return","Sparse arrangement in the middle swing lines reinforces the 'gap' between the bookends","Shift from minor chords under the first T to major under the last T to show transformation"],
+   examples:["\"Bills\" — LunchMoney Lewis: creates a hole in the pocket of the narrator paying too many bills","\"Careless Whisper\" — George Michael: the hook on both ends with emptiness in the middle exemplifies the lonely consequence of cheating"]},
+
+  {pattern:"~T~T",label:"Alternating (Back & Forth)",
+   description:"A back-and-forth interplay where swing lines and title lines alternate.",
+   bookDesc:"Notice this chorus form's back-and-forth interplay. What if you used it for a lyric about an argument? Does having the title on the end mean you won or got the last word? Or what if the lyric was about a couple constantly breaking up but in the end find themselves together? How about a broken heart finally healed? This form could represent a lyric about being confused but finally coming to a solution.",
+   storyFit:["Argument / getting the last word","Breaking up but coming back together","Broken heart finally healed","Confusion resolving into a solution","Constant push and pull"],
+   prosodyTips:["Contrasting rhythmic feels between swing and T lines highlight the interplay","Call-and-response dynamics: swing lines quieter, title lines stronger","Alliteration in the T lines helps them pop against the swing lines"],
+   examples:["\"Shake It Off\" — Taylor Swift: lines 1&3 draw attention to constant mistreatment, lines 2&4 literally shake it off","\"Counting Stars\" — OneRepublic: swing lines = looking at the sky; T lines = the stars the narrator finds"]},
+
+  {pattern:"TTTT",label:"All Title",
+   description:"The title occupies every line — an emphatic, unrelenting statement. More songs use this form than all others combined.",
+   bookDesc:"Placing your title/hook in every line makes it an emphatic expression — the equivalent of three exclamation marks!!! Research revealed that more songs, across all genres, in all decades, use this form more than all the other forms combined.",
+   storyFit:["Emphatic declaration","Anthem / rallying cry","Obsession / fixation","Something inescapable","Unrelenting statement"],
+   prosodyTips:["Vary the melody contour across each repetition — same words, different shapes — so it builds rather than flattens","Increase dynamics or add instruments with each successive T line to create a wave","Bouncy, driving rhythmic feel supports relentless repetition without monotony"],
+   examples:["\"Call Me\" — Blondie","\"All About That Bass\" — Meghan Trainor","\"Chain of Fools\" — Aretha Franklin","\"Carwash\" — Rose Royce","\"Get Lucky\" — Daft Punk"]},
+
+  {pattern:"~~TT",label:"Double Ending",
+   description:"Swing lines lead to an emphatic double-title close — a stronger finish than ~~~T.",
+   bookDesc:"Similar to a single-line ending, but with even stronger closure. Maybe in the lyric you're really done with someone — the relationship is unquestionably o-ver! Or what if someone came through in an unexpected way? Or maybe the narrator finally finds the great love of their life.",
+   storyFit:["Emphatic closure — it's truly over","Someone came through unexpectedly","Finally finding the great love","A double dose of power at the end"],
+   prosodyTips:["Build arrangement density through the swing lines so the double T lands like an explosion","Ascending melodic motion across all four lines creates a mounting, unstoppable feeling","Long held notes on the final TT reinforce permanence and finality"],
+   examples:["\"Radioactive\" — Imagine Dragons: the narrator wakes up in the first line (also great prosody!) and declares himself powerfully radioactive — a double dose — by the end"]},
+
+  {pattern:"TT~T",label:"Triple with Surprise Break",
+   description:"Starts with double title strength, a surprise swing line break adds attention, then returns to title.",
+   bookDesc:"A powerful chorus form. A four-line section that starts with TT tends to feel like it will be TTTT, so the surprise swing line gets a little boost of attention before returning back to a title/hook in the end.",
+   storyFit:["Persistence despite setback","Brief doubt then return to strength","Expectation subverted then confirmed","Relentless identity with a moment of vulnerability"],
+   prosodyTips:["Drop the arrangement on the swing line to create a pocket of vulnerability","The swing line's melody could dip lower, making the return T feel like rising back up","Faster harmonic rhythm on the swing line creates urgency before resolution"],
+   examples:["\"We Are Never Ever Getting Back Together\" — Taylor Swift","\"Shake It Out\" — Florence and the Machine","\"Cups (When I'm Gone)\" — Anna Kendrick"]},
+
+  {pattern:"T~T~",label:"Unresolved Alternating",
+   description:"Strong opening and middle title presence, but ends on a swing line — leaving things unresolved.",
+   bookDesc:"More back and forth with this chorus form, but with a stronger opening and weaker ending. Maybe the argument of this lyric is left unresolved? Maybe an important search or inquiry leads nowhere? A debilitating bad habit is finally overcome, or vanquishing a recurring mental or physical adversity? A promise constantly being broken would fit well here. Or perhaps an old wound reopened.",
+   storyFit:["Unresolved argument","Search or inquiry leading nowhere","Promise constantly being broken","Old wound reopened","Recurring adversity"],
+   prosodyTips:["End the melody on an unresolved note (2nd or 7th scale degree) to mirror the open-endedness","A loose, behind-the-beat rhythmic feel creates unease","Consider ending the chorus quieter than it began — fading rather than resolving"],
+   examples:["\"Wrecking Ball\" — Miley Cyrus: imagine a wrecking ball swinging over and over into a wall until it crashes down"]},
+
+  {pattern:"TT~~",label:"Front-Loaded Double",
+   description:"A love that burned bright initially but quickly fizzled, or a bold impression that turned out different.",
+   bookDesc:"This could be a love that burned bright initially but quickly fizzled out, or maybe an initially bold impression that turned out different.",
+   storyFit:["Love that fizzled","Bold start, disappointing end","Initial excitement fading","Promise that wasn't kept"],
+   prosodyTips:["Start with bright, high-energy arrangement that thins out through the swing lines","Descending melody shape mirrors the fading","Harmonic rhythm could slow in the swing lines to feel like things are winding down"],
+   examples:["\"Babylon Sisters\" — Steely Dan","\"Beautiful\" — Christina Aguilera (as TT~)","\"Heartbreak Warfare\" — John Mayer"]},
+
+  {pattern:"T~TT",label:"Retroactive Triple",
+   description:"A retroactive feel — the first line is powerful but doesn't get repetition until the third, with extra emphasis in the last.",
+   bookDesc:"This form has a retroactive feel to it. The first line is always powerful, but it doesn't get repetition until the third line. T~T~ is a far more common chorus form, so we tend to expect a swing line after T~T — when the title/hook returns in the last line, it gets extra emphasis.",
+   storyFit:["Unexpected reinforcement","Something that comes back stronger","Retroactive realization","Building toward a triple statement"],
+   prosodyTips:["Build arrangement weight so each T feels heavier than the last","The swing line can use contrasting chord color to make the third T feel fresh","Melody on the final T could reach higher than the first two for a climactic effect"],
+   examples:["\"Two Tickets to Paradise\" — Eddie Money"]},
+
+  {pattern:"TTT~",label:"Triple then Drop",
+   description:"Starts strong and stays strong only to lose grip in the final moment — a jolting, unexpected ending.",
+   bookDesc:"This form starts strong and stays strong only to lose grip in the final moment. We're conditioned to expect the fourth line to have a title/hook if the first three have it. It is a jolting, unexpected ending.",
+   storyFit:["Strength suddenly lost","Unexpected turn at the end","Rug pulled out","Jolting, subverted expectation"],
+   prosodyTips:["Keep arrangement full and driving through the three T lines, then strip it down for the swing line","The swing line melody could drop to the lowest note for a jarring contrast","A sudden chord change on the final line reinforces the surprise"],
+   examples:["\"Crazy\" — Gnarls Barkley"]}
+];
+
+let currentTitle=null,currentNumber=null,isSpinning=false,history=[],spinTimer=null,activeTab="picker";
+let verses2d=["","",""];
+let sections3d=[{label:"Verse 1",text:"",connector:"But"},{label:"Verse 2",text:"",connector:"Therefore"},{label:"Verse 3 or Bridge",text:"",connector:null}];
+
+document.querySelectorAll('.tab-btn, .lock-btn').forEach(b=>{b.addEventListener('click',()=>{
+  activeTab=b.dataset.tab;
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  document.querySelector('.lock-btn').classList.remove('active');
+  if(b.classList.contains('lock-btn')) b.classList.add('active');
+  else b.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+activeTab).classList.add('active');
+  updateBar();
+  if(activeTab==='map2d'){render2D();requestAnimationFrame(()=>requestAnimationFrame(drawArrows));}
+  if(activeTab==='map3d'){render3D();requestAnimationFrame(()=>requestAnimationFrame(draw3DArrows));}
+  if(activeTab==='chorus')renderChorus();
+  if(activeTab==='admin')renderAdminList();
+});});
+
+function pickRandom(){
+  if(isSpinning)return;isSpinning=true;
+  document.getElementById('drawBtn').disabled=true;
+  document.getElementById('pickerPlaceholder').style.display='none';
+  document.getElementById('pickerNumber').style.display='';
+  document.getElementById('pickerTitle').style.display='';
+  document.getElementById('pickerTitle').classList.add('spinning');
+  let c=0;const tot=12+Math.floor(Math.random()*6);
+  spinTimer=setInterval(()=>{
+    const i=Math.floor(Math.random()*SONGS.length);
+    currentTitle=SONGS[i];currentNumber=i+1;
+    document.getElementById('pickerNumber').textContent='#'+currentNumber+' of '+SONGS.length;
+    document.getElementById('pickerTitle').textContent=currentTitle;c++;
+    if(c>=tot){clearInterval(spinTimer);isSpinning=false;
+      document.getElementById('drawBtn').disabled=false;document.getElementById('drawBtn').textContent='Draw Another Shane Title';
+      document.getElementById('pickerTitle').classList.remove('spinning');
+      history.unshift({title:currentTitle,number:currentNumber});if(history.length>20)history.pop();
+      renderHist();updateBar();updateCT();updateExplanationDisplay();}
+  },70+c*12);
+}
+function renderHist(){
+  if(!history.length){document.getElementById('historySection').style.display='none';return;}
+  document.getElementById('historySection').style.display='';
+  document.getElementById('historyList').innerHTML=history.map(h=>{const badges=getBadgesHTML(h.title);return'<div class="history-item"><span class="history-num">#'+h.number+'</span><span class="history-title">'+h.title+'</span>'+badges+'</div>';}).join('');
+}
+function updateBar(){
+  const b=document.getElementById('activeTitleBar');
+  if(currentTitle&&activeTab!=='picker'&&activeTab!=='admin'){b.classList.add('visible');document.getElementById('activeTitleText').textContent=currentTitle;document.getElementById('activeTitleNum').textContent='#'+currentNumber;}else b.classList.remove('visible');
+}
+function updateCT(){const t=currentTitle||'Pick a title above';document.getElementById('map2dChorusTitle').textContent=t;document.getElementById('map3dChorusTitle').textContent=t;}
+
+function openModal(){document.getElementById('modalOverlay').classList.add('open');document.getElementById('modalSearchInput').value='';document.getElementById('modalCount').textContent=SONGS.length+' titles';renderML(SONGS);document.getElementById('modalSearchInput').focus();}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+function renderML(list){
+  document.getElementById('modalList').innerHTML=list.map(s=>{const i=SONGS.indexOf(s);const sel=currentTitle===s?' selected':'';const badges=getBadgesHTML(s);return'<div class="modal-item'+sel+'" onclick="selModal('+i+')"><span class="modal-item-num">#'+(i+1)+'</span><span class="modal-item-title">'+s+'</span>'+badges+'</div>';}).join('');
+  document.getElementById('modalCount').textContent=list.length+' title'+(list.length!==1?'s':'');
+}
+function filterModalList(){const q=document.getElementById('modalSearchInput').value.toLowerCase().trim();renderML(q?SONGS.filter(s=>s.toLowerCase().includes(q)):SONGS);}
+function selModal(i){
+  currentTitle=SONGS[i];currentNumber=i+1;
+  document.getElementById('pickerPlaceholder').style.display='none';
+  document.getElementById('pickerNumber').style.display='';document.getElementById('pickerTitle').style.display='';
+  document.getElementById('pickerNumber').textContent='#'+currentNumber+' of '+SONGS.length;
+  document.getElementById('pickerTitle').textContent=currentTitle;document.getElementById('drawBtn').textContent='Draw Another Shane Title';
+  history.unshift({title:currentTitle,number:currentNumber});if(history.length>20)history.pop();
+  renderHist();updateBar();updateCT();updateExplanationDisplay();closeModal();
+}
+
+/* ─── Explanation ─── */
+let explVisible = false;
+
+function toggleExplanation(){
+  explVisible = !explVisible;
+  document.getElementById('explBox').classList.toggle('visible', explVisible);
+  document.getElementById('explToggle').textContent = explVisible ? "Hide Shane's Insight" : "Show Shane's Insight";
+}
+
+function updateExplanationDisplay(){
+  const allBadgeIds = ['badgeStar','badgeGem','badgeGoogly','badgeDeep','badgeRomantic','badgeClever','badgeSad','badgeBrilliant','badgeMonthly','badgeRhetorical'];
+  if(!currentTitle){
+    document.getElementById('explToggle').style.display = 'none';
+    document.getElementById('explBox').classList.remove('visible');
+    allBadgeIds.forEach(id=>document.getElementById(id).classList.remove('visible'));
+    explVisible = false;
+    return;
+  }
+  document.getElementById('explToggle').style.display = '';
+  const expl = explanations[currentTitle];
+  const textEl = document.getElementById('explText');
+  if(expl && expl.trim()){
+    textEl.textContent = expl;
+    textEl.classList.remove('placeholder');
+  } else {
+    textEl.textContent = 'explanation coming';
+    textEl.classList.add('placeholder');
+  }
+  // Badges
+  document.getElementById('badgeStar').classList.toggle('visible', starredTitles.has(currentTitle));
+  document.getElementById('badgeGem').classList.toggle('visible', gemTitles.has(currentTitle));
+  document.getElementById('badgeGoogly').classList.toggle('visible', googlyTitles.has(currentTitle));
+  document.getElementById('badgeDeep').classList.toggle('visible', deepTitles.has(currentTitle));
+  document.getElementById('badgeRomantic').classList.toggle('visible', romanticTitles.has(currentTitle));
+  document.getElementById('badgeClever').classList.toggle('visible', cleverTitles.has(currentTitle));
+  document.getElementById('badgeSad').classList.toggle('visible', sadTitles.has(currentTitle));
+  document.getElementById('badgeBrilliant').classList.toggle('visible', brilliantTitles.has(currentTitle));
+  document.getElementById('badgeMonthly').classList.toggle('visible', monthlyTitles.has(currentTitle));
+  document.getElementById('badgeRhetorical').classList.toggle('visible', rhetoricalTitles.has(currentTitle));
+}
+
+/* Helper: build inline badge HTML for a title */
+function getBadgesHTML(t){
+  let b='';
+  if(starredTitles.has(t)) b+='<span class="star-badge">★</span>';
+  if(gemTitles.has(t)) b+='<span class="gem-badge">💎</span>';
+  if(googlyTitles.has(t)) b+='<span class="googly-badge">🤪</span>';
+  if(deepTitles.has(t)) b+='<span style="color:#a78bfa;font-size:13px;">🧐</span>';
+  if(romanticTitles.has(t)) b+='<span style="color:#f472b6;font-size:13px;">❤️</span>';
+  if(cleverTitles.has(t)) b+='<span style="color:#34d399;font-size:13px;">😎</span>';
+  if(sadTitles.has(t)) b+='<span style="color:#94a3b8;font-size:13px;">😢</span>';
+  if(brilliantTitles.has(t)) b+='<span style="color:#fbbf24;font-size:13px;">🤩</span>';
+  if(monthlyTitles.has(t)) b+='<span style="color:#38bdf8;font-size:13px;">📅</span>';
+  if(rhetoricalTitles.has(t)) b+='<span style="color:#c084fc;font-size:13px;">❓</span>';
+  return b;
+}
+
+function render2D(){
+  const c=document.getElementById('map2dVerses');const ph=['type in your idea here','type in your idea here','type in your idea here'];
+  c.innerHTML=verses2d.map((v,i)=>'<div class="verse-box" data-verse><div class="verse-label"><span>Verse '+(i+1)+'</span>'+(verses2d.length>2?'<button class="verse-remove" onclick="rm2D('+i+')">×</button>':'')+'</div><textarea class="verse-input" rows="2" placeholder=\''+((ph[i]||'Verse concept...'))+'\' oninput="verses2d['+i+']=this.value">'+v+'</textarea></div>').join('')+'<button class="add-verse-btn" onclick="add2D()">+ Add Verse</button>';
+  updateCT();requestAnimationFrame(()=>requestAnimationFrame(drawArrows));
+}
+function add2D(){verses2d.push('');render2D();}
+function rm2D(i){if(verses2d.length>2){verses2d.splice(i,1);render2D();}}
+function drawArrows(){
+  const cv=document.getElementById('map2d-canvas');if(!cv)return;
+  const ct=cv.parentElement,r=ct.getBoundingClientRect();cv.width=r.width;cv.height=r.height;
+  const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);
+  const ch=document.getElementById('map2dChorus'),vs=ct.querySelectorAll('[data-verse]');if(!ch||!vs.length)return;
+  const cR=ch.getBoundingClientRect(),cX=cR.left-r.left,cY=cR.top-r.top+cR.height/2;
+  x.strokeStyle='rgba(94,155,230,0.45)';x.lineWidth=1.5;
+  vs.forEach(v=>{const vr=v.getBoundingClientRect(),vX=vr.right-r.left,vY=vr.top-r.top+vr.height/2;
+    x.beginPath();x.moveTo(vX+4,vY);const cp=vX+(cX-vX)*0.5;
+    x.bezierCurveTo(cp,vY,cp,cY,cX-4,cY);x.stroke();
+    x.fillStyle='rgba(94,155,230,0.45)';x.beginPath();x.moveTo(cX-4,cY);x.lineTo(cX-14,cY-5);x.lineTo(cX-14,cY+5);x.fill();});
+}
+window.addEventListener('resize',()=>{if(activeTab==='map2d')drawArrows();if(activeTab==='map3d')draw3DArrows();});
+
+function render3D(){
+  const c=document.getElementById('map3dChain');
+  const ph=['type in your idea here','type in your idea here','type in your idea here'];
+  let h='';sections3d.forEach((s,i)=>{
+    h+='<div class="verse-box" data-verse3d><div class="verse-label"><span>'+s.label+'</span></div><textarea class="verse-input" rows="2" placeholder=\''+((ph[i]||''))+'\' oninput="sections3d['+i+'].text=this.value">'+s.text+'</textarea></div>';
+    if(s.connector){const cls=s.connector==='But'?'but':'therefore';const lc=s.connector==='But'?'rgba(224,124,90,0.33)':'rgba(106,184,154,0.33)';
+      h+='<div class="connector-row"><div class="connector-line" style="background:'+lc+'"></div><button class="connector-btn '+cls+'" onclick="tog3D('+i+')">'+s.connector+' ↕</button><div class="connector-line" style="background:'+lc+'"></div></div>';}
+  });c.innerHTML=h;updateCT();requestAnimationFrame(()=>requestAnimationFrame(draw3DArrows));
+}
+function tog3D(i){sections3d[i].connector=sections3d[i].connector==='But'?'Therefore':'But';render3D();}
+
+function draw3DArrows(){
+  const cv=document.getElementById('map3d-canvas');if(!cv)return;
+  const ct=cv.parentElement,r=ct.getBoundingClientRect();cv.width=r.width;cv.height=r.height;
+  const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);
+  const ch=document.getElementById('map3dChorus'),vs=ct.querySelectorAll('[data-verse3d]');if(!ch||!vs.length)return;
+  const cR=ch.getBoundingClientRect(),cX=cR.left-r.left,cY=cR.top-r.top+cR.height/2;
+  x.strokeStyle='rgba(94,155,230,0.45)';x.lineWidth=1.5;
+  vs.forEach(v=>{const vr=v.getBoundingClientRect(),vX=vr.right-r.left,vY=vr.top-r.top+vr.height/2;
+    x.beginPath();x.moveTo(vX+4,vY);const cp=vX+(cX-vX)*0.5;
+    x.bezierCurveTo(cp,vY,cp,cY,cX-4,cY);x.stroke();
+    x.fillStyle='rgba(94,155,230,0.45)';x.beginPath();x.moveTo(cX-4,cY);x.lineTo(cX-14,cY-5);x.lineTo(cX-14,cY+5);x.fill();});
+}
+
+function analyzeTitle(title){
+  const lo=title.toLowerCase(),w=lo.split(/\s+/),len=w.length;
+  const t={hasContrast:/but|yet|though|however|still/i.test(title)||title.includes(','),isShort:len<=4,isLong:len>8,hasRepetition:/(\b\w+\b).*\b\1\b/i.test(title),hasEmotion:/love|heart|cry|hurt|pain|miss|feel|dream|hope|fear|hate|lonely|sad|happy|joy/i.test(title),hasAction:/run|fall|fly|burn|break|shake|fight|dance|drive|sing|kiss|leave|go|come|walk|stop|start/i.test(title),hasNegation:/don't|can't|won't|never|no\b|not\b|ain't/i.test(title),hasQuestion:/\?|why|how|what|who|where|when/i.test(title),isDeclarative:/^I\b|^you\b|^we\b|^it\b|^the\b/i.test(title)&&!/\?/.test(title),hasTension:/fire|storm|war|blood|dark|night|hell|death|ghost|haunt|burn|drown|break/i.test(title),hasResolution:/home|light|sun|morning|hope|heal|free|peace|calm|still|rest|find|save/i.test(title)};
+  return CHORUS_FORMS.map(f=>{let s=50;const p=f.pattern;
+    if(t.isShort&&(p==='TTTT'||p==='TT~T'))s+=20;if(t.isLong&&(p==='~~~T'||p==='T~~~'))s+=15;
+    if(t.hasContrast&&(p==='~T~T'||p==='T~T~'||p==='T~~T'))s+=25;if(t.hasRepetition&&(p==='TTTT'||p==='~~TT'))s+=15;
+    if(t.hasEmotion&&t.hasResolution&&p==='~~~T')s+=20;if(t.hasEmotion&&t.hasTension&&p==='T~~~')s+=15;
+    if(t.hasAction&&(p==='~T~T'||p==='TTTT'))s+=15;if(t.hasNegation&&(p==='T~T~'||p==='T~~T'))s+=15;
+    if(t.hasQuestion&&(p==='T~T~'||p==='~~~T'))s+=15;if(t.isDeclarative&&(p==='T~~~'||p==='TTTT'||p==='TT~T'))s+=15;
+    if(t.hasTension&&!t.hasResolution&&(p==='T~T~'||p==='TT~T'))s+=15;if(t.hasTension&&t.hasResolution&&(p==='T~~T'||p==='~~~T'))s+=20;
+    s+=Math.random()*8;return{form:f,score:s};}).sort((a,b)=>b.score-a.score).map(s=>s.form);
+}
+
+let openCard=null;
+function renderChorus(){
+  const d=document.getElementById('chorusDesc'),c=document.getElementById('chorusCards');
+  if(!currentTitle){d.innerHTML='';c.innerHTML='<div class="no-title-msg">Pick a title to see chorus form suggestions with prosody insights.</div>';return;}
+  d.innerHTML='Based on the qualities of <span class="hl" style="font-style:italic;">"'+currentTitle+'"</span>, here are all chorus forms ranked by prosody fit — where the title\'s placement reinforces its meaning. The best matches are listed first.';
+  const sug=analyzeTitle(currentTitle);openCard=null;
+  c.innerHTML=sug.map((f,i)=>{
+    const bx=f.pattern.split('').map(ch=>'<div class="pattern-box '+(ch==='T'?'t-line':'swing')+'">'+(ch==='T'?'T':'~')+'</div>').join('');
+    const tags=f.storyFit.map(s=>'<span class="fit-tag">'+s+'</span>').join('');
+    const tips=f.prosodyTips.map(t=>'<div class="prosody-tip"><span class="prosody-tip-icon">✺</span><span class="prosody-tip-text">'+t+'</span></div>').join('');
+    const exs=f.examples.map(e=>'<div class="prosody-tip"><span class="prosody-tip-icon">·</span><span class="prosody-tip-text">'+e+'</span></div>').join('');
+    const prev=f.pattern.split('').map((ch,li)=>ch==='T'?'<div class="preview-line t-line">"'+currentTitle+'"</div>':'<div class="preview-line swing-line">[swing line '+(li+1)+']</div>').join('');
+    return'<div class="chorus-card" id="cc'+i+'"><button class="chorus-card-header" onclick="togCC('+i+')"><div class="chorus-card-rank">#'+(i+1)+'</div><div class="pattern-boxes">'+bx+'</div><div class="chorus-card-info"><div class="chorus-card-name">'+f.label+'</div><div class="chorus-card-desc">'+f.description+'</div></div><div class="chorus-chevron">▾</div></button><div class="chorus-card-body"><div class="detail-label accent">Story / Emotional Fit</div><div class="fit-tags">'+tags+'</div><div class="detail-label accent">Prosody Suggestions</div><div class="prosody-tips">'+tips+'</div><div class="detail-label muted">Known Examples</div><div class="prosody-tips" style="margin-bottom:16px;">'+exs+'</div><div class="chorus-preview"><div class="detail-label muted" style="margin-bottom:10px;">Preview with your title</div>'+prev+'</div></div></div>';
+  }).join('');
+}
+function togCC(i){const cd=document.getElementById('cc'+i);if(openCard!==null&&openCard!==i)document.getElementById('cc'+openCard).classList.remove('open');cd.classList.toggle('open');openCard=cd.classList.contains('open')?i:null;}
+
+render2D();render3D();renderChorus();
+
+/* ═══════════════════════════════════════════
+   ADMIN PANEL
+   ═══════════════════════════════════════════ */
+let adminUnlocked = false;
+
+function getStoredPW(){
+  try { return localStorage.getItem('stw_admin_pw') || null; } catch(e){ return null; }
+}
+function setStoredPW(pw){
+  try { localStorage.setItem('stw_admin_pw', pw); } catch(e){}
+}
+
+function tryUnlock(){
+  const pw = getStoredPW();
+  const entered = document.getElementById('pinInput').value;
+  if(!pw){
+    document.getElementById('pinError').textContent = 'No code set yet. Use "Set / Change Code" below first.';
+    document.getElementById('pinError').style.display = 'block';
+    return;
+  }
+  if(entered === pw){
+    adminUnlocked = true;
+    document.getElementById('adminGate').style.display = 'none';
+    document.getElementById('adminInner').style.display = '';
+    document.getElementById('pinError').style.display = 'none';
+    document.getElementById('pinInput').value = '';
+    renderAdminList();
+  } else {
+    document.getElementById('pinError').textContent = 'Incorrect code. Try again.';
+    document.getElementById('pinError').style.display = 'block';
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinInput').focus();
+  }
+}
+
+function lockAdmin(){
+  adminUnlocked = false;
+  document.getElementById('adminGate').style.display = '';
+  document.getElementById('adminInner').style.display = 'none';
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinError').style.display = 'none';
+  // Switch back to picker
+  document.querySelector('.lock-btn').classList.remove('active');
+  document.querySelector('[data-tab="picker"]').click();
+}
+
+function openSetPW(){
+  const area = document.getElementById('setPwArea');
+  area.style.display = area.style.display === 'none' ? '' : 'none';
+  if(area.style.display !== 'none') document.getElementById('newPwInput').focus();
+}
+
+function savePW(){
+  const newPw = document.getElementById('newPwInput').value.trim();
+  if(!newPw || !/^\d{4}$/.test(newPw)){ showToast('Please enter exactly 4 digits'); return; }
+  setStoredPW(newPw);
+  document.getElementById('newPwInput').value = '';
+  document.getElementById('setPwArea').style.display = 'none';
+  showToast('4-digit code saved!');
+  document.getElementById('setPwBtn').textContent = getStoredPW() ? 'Change Code' : 'Set Code';
+}
+
+function changePW(){
+  const newPw = document.getElementById('changePwInput').value.trim();
+  if(!newPw || !/^\d{4}$/.test(newPw)){ showToast('Please enter exactly 4 digits'); return; }
+  setStoredPW(newPw);
+  document.getElementById('changePwInput').value = '';
+  showToast('Code updated!');
+}
+
+// Update set/change button label on load
+if(getStoredPW()) document.getElementById('setPwBtn').textContent = 'Change Code';
+
+function showToast(msg){
+  const t = document.getElementById('adminToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function addNewTitle(){
+  const input = document.getElementById('adminAddInput');
+  const title = input.value.trim();
+  if(!title){ input.focus(); return; }
+  if(SONGS.some(s => s.toLowerCase() === title.toLowerCase())){
+    showToast('Title already exists!');
+    input.select();
+    return;
+  }
+  SONGS.push(title);
+  addedTitles.add(title);
+  saveSongs();
+  saveAdded();
+  input.value = '';
+  input.focus();
+  renderAdminList();
+  showToast('Added: "' + title + '" — PDF updated');
+}
+
+function deleteTitle(idx){
+  const title = SONGS[idx];
+  if(!confirm('Remove "' + title + '" from the list?')) return;
+  SONGS.splice(idx, 1);
+  addedTitles.delete(title);
+  delete explanations[title];
+  starredTitles.delete(title);
+  gemTitles.delete(title);
+  googlyTitles.delete(title);
+  deepTitles.delete(title);
+  romanticTitles.delete(title);
+  cleverTitles.delete(title);
+  sadTitles.delete(title);
+  brilliantTitles.delete(title);
+  monthlyTitles.delete(title);
+  rhetoricalTitles.delete(title);
+  const t20idx = top20.indexOf(title); if(t20idx > -1) top20.splice(t20idx, 1);
+  saveSongs(); saveAdded(); saveExplanations(); saveStarred(); saveGems(); saveGoogly(); saveDeep(); saveRomantic(); saveClever(); saveSad(); saveBrilliant(); saveMonthly(); saveRhetorical(); saveTop20();
+  renderAdminList();
+  showToast('Removed: "' + title + '"');
+}
+
+function resetToOriginal(){
+  if(!confirm('Reset to the original 254 titles? All added titles and their insights will be removed.')) return;
+  SONGS.length = 0;
+  ORIGINAL_SONGS.forEach(s => SONGS.push(s));
+  addedTitles.clear();
+  // Keep explanations and stars for original titles, remove orphans
+  const keptExpl = {};
+  const keptStars = new Set(); const keptGems = new Set(); const keptGoogly = new Set();
+  const keptDeep = new Set(); const keptRomantic = new Set(); const keptClever = new Set();
+  const keptSad = new Set(); const keptBrilliant = new Set(); const keptMonthly = new Set(); const keptRhetorical = new Set();
+  SONGS.forEach(s => {
+    if(explanations[s]) keptExpl[s] = explanations[s];
+    if(starredTitles.has(s)) keptStars.add(s);
+    if(gemTitles.has(s)) keptGems.add(s);
+    if(googlyTitles.has(s)) keptGoogly.add(s);
+    if(deepTitles.has(s)) keptDeep.add(s);
+    if(romanticTitles.has(s)) keptRomantic.add(s);
+    if(cleverTitles.has(s)) keptClever.add(s);
+    if(sadTitles.has(s)) keptSad.add(s);
+    if(brilliantTitles.has(s)) keptBrilliant.add(s);
+    if(monthlyTitles.has(s)) keptMonthly.add(s);
+    if(rhetoricalTitles.has(s)) keptRhetorical.add(s);
+  });
+  explanations = keptExpl;
+  starredTitles = keptStars; gemTitles = keptGems; googlyTitles = keptGoogly;
+  deepTitles = keptDeep; romanticTitles = keptRomantic; cleverTitles = keptClever;
+  sadTitles = keptSad; brilliantTitles = keptBrilliant; monthlyTitles = keptMonthly; rhetoricalTitles = keptRhetorical;
+  top20 = top20.filter(t => SONGS.includes(t));
+  saveSongs(); saveAdded(); saveExplanations(); saveStarred(); saveGems(); saveGoogly(); saveDeep(); saveRomantic(); saveClever(); saveSad(); saveBrilliant(); saveMonthly(); saveRhetorical(); saveTop20();
+  renderAdminList();
+  showToast('Reset to original 254 titles');
+}
+
+function exportTitles(){
+  const text = SONGS.map((s,i) => (i+1) + '. ' + s).join('\n');
+  const blob = new Blob([text], {type: 'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'song-titles-' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Exported ' + SONGS.length + ' titles');
+}
+
+function importTitles(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const lines = e.target.result.split('\n')
+      .map(l => l.replace(/^\d+[\.\)\-\:]\s*/, '').trim())
+      .filter(l => l.length > 0);
+    if(!lines.length){ showToast('No titles found in file'); return; }
+    let added = 0;
+    lines.forEach(title => {
+      if(!SONGS.some(s => s.toLowerCase() === title.toLowerCase())){
+        SONGS.push(title);
+        addedTitles.add(title);
+        added++;
+      }
+    });
+    saveSongs();
+    saveAdded();
+    renderAdminList();
+    showToast('Imported ' + added + ' new title' + (added!==1?'s':''));
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+let openExplEditor = null;
+let openTitleEditor = null;
+
+function renderAdminList(){
+  const q = document.getElementById('adminSearchInput') ? document.getElementById('adminSearchInput').value.toLowerCase().trim() : '';
+  const filtered = q ? SONGS.map((s,i)=>({s,i})).filter(x=>x.s.toLowerCase().includes(q)) : SONGS.map((s,i)=>({s,i}));
+  document.getElementById('adminCount').textContent = SONGS.length + ' titles' + (q ? ' (' + filtered.length + ' shown)' : '');
+
+  const tagDefs = [
+    {key:'star',on:'★',off:'☆',label:'Used in a Song',set:starredTitles},
+    {key:'gem',on:'💎',off:'◇',label:'Hidden Gem',set:gemTitles},
+    {key:'googly',on:'🤪',off:'◎',label:'Off the Wall',set:googlyTitles},
+    {key:'deep',on:'🧐',off:'○',label:'Deep',set:deepTitles},
+    {key:'romantic',on:'❤️',off:'♡',label:'Romantic',set:romanticTitles},
+    {key:'clever',on:'😎',off:'◈',label:'Clever Wordplay',set:cleverTitles},
+    {key:'sad',on:'😢',off:'◦',label:'Sad',set:sadTitles},
+    {key:'brilliant',on:'🤩',off:'◇',label:'Brilliant',set:brilliantTitles},
+    {key:'monthly',on:'📅',off:'▫',label:'Monthly Pick',set:monthlyTitles},
+    {key:'rhetorical',on:'❓',off:'¿',label:'Rhetorical Question',set:rhetoricalTitles}
+  ];
+
+  document.getElementById('adminList').innerHTML = filtered.map(x => {
+    const isAdded = addedTitles.has(x.s);
+    const hasExpl = explanations[x.s] && explanations[x.s].trim();
+    const isExplOpen = openExplEditor === x.i;
+    const isEditOpen = openTitleEditor === x.i;
+    const expl = explanations[x.s] || '';
+    const safeTitle = x.s.replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+
+    // Tags row
+    const tagsHTML = tagDefs.map(td => {
+      const isOn = td.set.has(x.s);
+      return '<button class="admin-item-tag' + (isOn ? ' on ' + td.key : '') + '" onclick="toggleTag(\'' + td.key + '\',' + x.i + ')" title="' + td.label + '">' + (isOn ? td.on : td.off) + '</button>';
+    }).join('');
+
+    return '<div class="admin-item">' +
+      '<div class="admin-item-tags">' + tagsHTML + '</div>' +
+      '<div class="admin-item-title-row">' +
+        '<span class="admin-item-num">#' + (x.i+1) + '</span>' +
+        '<span class="admin-item-title">' + x.s + '</span>' +
+        (isAdded ? '<span class="admin-item-added">Added</span>' : '') +
+      '</div>' +
+      '<div class="admin-item-actions">' +
+        '<button class="admin-item-edit-btn" onclick="toggleEditTitle(' + x.i + ')" title="Edit title">✎ Edit</button>' +
+        '<button class="admin-item-top20-btn' + (top20.includes(x.s) ? ' in-list' : '') + '" onclick="toggleTop20(' + x.i + ')" title="' + (top20.includes(x.s) ? 'Remove from' : 'Add to') + ' Top 20">' + (top20.includes(x.s) ? '✓ 20' : '+ 20') + '</button>' +
+        '<button class="admin-item-explain-btn' + (hasExpl ? ' has-text' : '') + '" onclick="toggleExplEditor(' + x.i + ')" title="' + (hasExpl ? 'Edit' : 'Add') + ' insight">' + (hasExpl ? '✎ Insight' : '+ Insight') + '</button>' +
+        '<button class="admin-item-del" onclick="deleteTitle(' + x.i + ')" title="Remove">✕ Remove</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="admin-edit-row' + (isEditOpen ? ' open' : '') + '" id="editRow' + x.i + '">' +
+      '<input class="admin-edit-input" id="editInput' + x.i + '" value="' + safeTitle + '" onkeydown="if(event.key===\'Enter\')saveEditTitle(' + x.i + ')">' +
+      '<button class="admin-edit-save" onclick="saveEditTitle(' + x.i + ')">Save</button>' +
+      '<button class="admin-edit-cancel" onclick="cancelEditTitle()">Cancel</button>' +
+      '</div>' +
+      '<div class="admin-explain-editor' + (isExplOpen ? ' open' : '') + '" id="explEditor' + x.i + '">' +
+      '<textarea class="admin-explain-textarea" id="explTA' + x.i + '" placeholder="Write your explanation, history, or insight for this title...">' + expl.replace(/</g,'&lt;') + '</textarea>' +
+      '<button class="admin-explain-save" onclick="saveExpl(' + x.i + ')">Save Insight</button>' +
+      '</div>';
+  }).join('');
+  renderAdminTop20();
+}
+
+function toggleTop20(idx){
+  const title = SONGS[idx];
+  const pos = top20.indexOf(title);
+  if(pos > -1){
+    top20.splice(pos, 1);
+    showToast('Removed from Top 20');
+  } else {
+    if(top20.length >= 20){ showToast('Top 20 is full! Remove one first.'); return; }
+    top20.push(title);
+    showToast('Added to Top 20 (#' + top20.length + ')');
+  }
+  saveTop20();
+  renderAdminList();
+}
+
+function renderAdminTop20(){
+  const el = document.getElementById('adminTop20List');
+  if(!el) return;
+  if(top20.length === 0){
+    el.innerHTML = '<div class="top20-empty">No titles added yet. Use the "+ 20" button next to any title above.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="top20-list">' + top20.map((t, i) => {
+    const star = starredTitles.has(t) ? ' <span style="color:#f0c040;font-size:12px;">★</span>' : '';
+    const badges = getBadgesHTML(t);
+    return '<div class="top20-item">' +
+      '<span class="top20-rank">' + (i+1) + '</span>' +
+      '<span class="top20-title">' + t + '</span>' + badges +
+      '<div class="top20-arrows">' +
+      (i > 0 ? '<button class="top20-arrow" onclick="moveTop20(' + i + ',-1)" title="Move up">▲</button>' : '<span style="width:16px;display:inline-block;"></span>') +
+      (i < top20.length - 1 ? '<button class="top20-arrow" onclick="moveTop20(' + i + ',1)" title="Move down">▼</button>' : '<span style="width:16px;display:inline-block;"></span>') +
+      '</div>' +
+      '<button class="top20-remove" onclick="removeTop20(' + i + ')" title="Remove from Top 20">×</button>' +
+      '</div>';
+  }).join('') + '</div>';
+}
+
+function moveTop20(idx, dir){
+  const newIdx = idx + dir;
+  if(newIdx < 0 || newIdx >= top20.length) return;
+  const temp = top20[idx];
+  top20[idx] = top20[newIdx];
+  top20[newIdx] = temp;
+  saveTop20();
+  renderAdminTop20();
+}
+
+function removeTop20(idx){
+  top20.splice(idx, 1);
+  saveTop20();
+  renderAdminList();
+  showToast('Removed from Top 20');
+}
+
+/* Top 20 Modal (user-facing) */
+function openTop20Modal(){
+  document.getElementById('top20ModalOverlay').classList.add('open');
+  renderTop20Modal();
+}
+function closeTop20Modal(){
+  document.getElementById('top20ModalOverlay').classList.remove('open');
+}
+function renderTop20Modal(){
+  const el = document.getElementById('top20ModalList');
+  if(top20.length === 0){
+    el.innerHTML = '<div style="padding:40px 24px;text-align:center;font-size:14px;color:var(--text-muted);font-style:italic;">Shane hasn\'t picked a Top 20 yet. Check back soon!</div>';
+    return;
+  }
+  el.innerHTML = top20.map((t, i) => {
+    const badges = getBadgesHTML(t);
+    const songIdx = SONGS.indexOf(t);
+    return '<div class="top20-modal-item" onclick="selModal(' + songIdx + ');closeTop20Modal()">' +
+      '<span class="top20-modal-rank">' + (i+1) + '</span>' +
+      '<span class="top20-modal-title">' + t + '</span>' +
+      badges +
+      '</div>';
+  }).join('');
+}
+
+/* ─── Designation Filter Modal ─── */
+let currentFilterTab = 'star';
+
+function openFilterModal(){
+  document.getElementById('filterModalOverlay').classList.add('open');
+  currentFilterTab = 'star';
+  updateFilterTabs();
+  renderFilterList();
+}
+function closeFilterModal(){
+  document.getElementById('filterModalOverlay').classList.remove('open');
+}
+function setFilterTab(tab){
+  currentFilterTab = tab;
+  updateFilterTabs();
+  renderFilterList();
+}
+function updateFilterTabs(){
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.filter === currentFilterTab);
+  });
+}
+function renderFilterList(){
+  const filterMap = {
+    star: { set: starredTitles, empty: 'No titles marked as used in a song yet.' },
+    gem: { set: gemTitles, empty: 'No hidden gems tagged yet.' },
+    googly: { set: googlyTitles, empty: 'No off-the-wall titles tagged yet.' },
+    deep: { set: deepTitles, empty: 'No deep titles tagged yet.' },
+    romantic: { set: romanticTitles, empty: 'No romantic titles tagged yet.' },
+    clever: { set: cleverTitles, empty: 'No clever wordplay titles tagged yet.' },
+    sad: { set: sadTitles, empty: 'No sad titles tagged yet.' },
+    brilliant: { set: brilliantTitles, empty: 'No brilliant titles tagged yet.' },
+    monthly: { set: monthlyTitles, empty: 'No monthly picks tagged yet.' },
+    rhetorical: { set: rhetoricalTitles, empty: 'No rhetorical question titles tagged yet.' }
+  };
+  const f = filterMap[currentFilterTab];
+  const titles = SONGS.filter(s => f.set.has(s));
+  const el = document.getElementById('filterModalList');
+  if(titles.length === 0){
+    el.innerHTML = '<div class="filter-empty">' + f.empty + '</div>';
+    return;
+  }
+  el.innerHTML = titles.map(t => {
+    const idx = SONGS.indexOf(t);
+    const badges = getBadgesHTML(t);
+    return '<div class="modal-item" onclick="selModal(' + idx + ');closeFilterModal()">' +
+      '<span class="modal-item-num">#' + (idx+1) + '</span>' +
+      '<span class="modal-item-title">' + t + '</span>' +
+      badges + '</div>';
+  }).join('');
+}
+
+/* ─── Draw by Tag ─── */
+const drawTagDefs = [
+  { key:'star', emoji:'★', label:'Used in a Song', set:()=>starredTitles },
+  { key:'gem', emoji:'💎', label:'Hidden Gems', set:()=>gemTitles },
+  { key:'googly', emoji:'🤪', label:'Off the Wall', set:()=>googlyTitles },
+  { key:'deep', emoji:'🧐', label:'Deep', set:()=>deepTitles },
+  { key:'romantic', emoji:'❤️', label:'Romantic', set:()=>romanticTitles },
+  { key:'clever', emoji:'😎', label:'Clever Wordplay', set:()=>cleverTitles },
+  { key:'sad', emoji:'😢', label:'Sad', set:()=>sadTitles },
+  { key:'brilliant', emoji:'🤩', label:'Brilliant', set:()=>brilliantTitles },
+  { key:'monthly', emoji:'📅', label:'Monthly Picks', set:()=>monthlyTitles },
+  { key:'rhetorical', emoji:'❓', label:'Rhetorical Question', set:()=>rhetoricalTitles }
+];
+
+function openDrawByTagModal(){
+  document.getElementById('drawTagModalOverlay').classList.add('open');
+  renderDrawTagGrid();
+}
+function closeDrawByTagModal(){
+  document.getElementById('drawTagModalOverlay').classList.remove('open');
+}
+function renderDrawTagGrid(){
+  const el = document.getElementById('drawTagGrid');
+  el.innerHTML = drawTagDefs.map(d => {
+    const titles = SONGS.filter(s => d.set().has(s));
+    const count = titles.length;
+    const isEmpty = count === 0;
+    return '<button class="draw-tag-btn' + (isEmpty ? ' empty' : '') + '" ' +
+      (isEmpty ? '' : 'onclick="drawFromTag(\'' + d.key + '\')"') + '>' +
+      '<span class="tag-emoji">' + d.emoji + '</span>' +
+      '<span class="tag-info"><span class="tag-name">' + d.label + '</span>' +
+      '<span class="tag-count">' + count + ' title' + (count !== 1 ? 's' : '') + '</span></span>' +
+      '</button>';
+  }).join('');
+}
+function drawFromTag(tagKey){
+  const def = drawTagDefs.find(d => d.key === tagKey);
+  if(!def) return;
+  const titles = SONGS.filter(s => def.set().has(s));
+  if(titles.length === 0){ showToast('No titles in this tag'); return; }
+  closeDrawByTagModal();
+  // Spin through tagged titles
+  const drawBtn = document.getElementById('drawBtn');
+  drawBtn.disabled = true;
+  document.getElementById('pickerPlaceholder').style.display='none';
+  document.getElementById('pickerNumber').style.display='';
+  document.getElementById('pickerTitle').style.display='';
+  document.getElementById('pickerTitle').classList.add('spinning');
+  let count = 0;
+  const total = 10 + Math.floor(Math.random() * 5);
+  const spin = setInterval(() => {
+    const t = titles[Math.floor(Math.random() * titles.length)];
+    const idx = SONGS.indexOf(t);
+    currentTitle = t; currentNumber = idx + 1;
+    document.getElementById('pickerNumber').textContent = '#' + currentNumber + ' of ' + SONGS.length;
+    document.getElementById('pickerTitle').textContent = currentTitle;
+    count++;
+    if(count >= total){
+      clearInterval(spin);
+      drawBtn.disabled = false;
+      drawBtn.textContent = 'Draw Another Shane Title';
+      document.getElementById('pickerTitle').classList.remove('spinning');
+      history.unshift({title:currentTitle, number:currentNumber});
+      if(history.length > 20) history.pop();
+      renderHist(); updateBar(); updateCT(); updateExplanationDisplay();
+    }
+  }, 70 + count * 12);
+}
+
+const tagSets = {
+  star: { set: ()=>starredTitles, save: saveStarred },
+  gem: { set: ()=>gemTitles, save: saveGems },
+  googly: { set: ()=>googlyTitles, save: saveGoogly },
+  deep: { set: ()=>deepTitles, save: saveDeep },
+  romantic: { set: ()=>romanticTitles, save: saveRomantic },
+  clever: { set: ()=>cleverTitles, save: saveClever },
+  sad: { set: ()=>sadTitles, save: saveSad },
+  brilliant: { set: ()=>brilliantTitles, save: saveBrilliant },
+  monthly: { set: ()=>monthlyTitles, save: saveMonthly },
+  rhetorical: { set: ()=>rhetoricalTitles, save: saveRhetorical }
+};
+
+function toggleTag(tag, idx){
+  const title = SONGS[idx];
+  const s = tagSets[tag].set();
+  if(s.has(title)) s.delete(title); else s.add(title);
+  tagSets[tag].save();
+  renderAdminList(); updateExplanationDisplay();
+}
+
+function toggleEditTitle(idx){
+  if(openTitleEditor === idx){ openTitleEditor = null; }
+  else { openTitleEditor = idx; openExplEditor = null; }
+  renderAdminList();
+  if(openTitleEditor !== null){
+    const inp = document.getElementById('editInput' + idx);
+    if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+}
+
+function cancelEditTitle(){
+  openTitleEditor = null;
+  renderAdminList();
+}
+
+function saveEditTitle(idx){
+  const inp = document.getElementById('editInput' + idx);
+  if(!inp) return;
+  const newTitle = inp.value.trim();
+  const oldTitle = SONGS[idx];
+  if(!newTitle){ showToast('Title cannot be empty'); return; }
+  if(newTitle === oldTitle){ openTitleEditor = null; renderAdminList(); return; }
+  if(SONGS.some((s,i) => i !== idx && s.toLowerCase() === newTitle.toLowerCase())){
+    showToast('That title already exists'); return;
+  }
+  // Transfer data from old title to new
+  SONGS[idx] = newTitle;
+  if(addedTitles.has(oldTitle)){ addedTitles.delete(oldTitle); addedTitles.add(newTitle); }
+  if(explanations[oldTitle]){ explanations[newTitle] = explanations[oldTitle]; delete explanations[oldTitle]; }
+  if(starredTitles.has(oldTitle)){ starredTitles.delete(oldTitle); starredTitles.add(newTitle); }
+  if(gemTitles.has(oldTitle)){ gemTitles.delete(oldTitle); gemTitles.add(newTitle); }
+  if(googlyTitles.has(oldTitle)){ googlyTitles.delete(oldTitle); googlyTitles.add(newTitle); }
+  if(deepTitles.has(oldTitle)){ deepTitles.delete(oldTitle); deepTitles.add(newTitle); }
+  if(romanticTitles.has(oldTitle)){ romanticTitles.delete(oldTitle); romanticTitles.add(newTitle); }
+  if(cleverTitles.has(oldTitle)){ cleverTitles.delete(oldTitle); cleverTitles.add(newTitle); }
+  if(sadTitles.has(oldTitle)){ sadTitles.delete(oldTitle); sadTitles.add(newTitle); }
+  if(brilliantTitles.has(oldTitle)){ brilliantTitles.delete(oldTitle); brilliantTitles.add(newTitle); }
+  if(monthlyTitles.has(oldTitle)){ monthlyTitles.delete(oldTitle); monthlyTitles.add(newTitle); }
+  if(rhetoricalTitles.has(oldTitle)){ rhetoricalTitles.delete(oldTitle); rhetoricalTitles.add(newTitle); }
+  const t20pos = top20.indexOf(oldTitle); if(t20pos > -1) top20[t20pos] = newTitle;
+  if(currentTitle === oldTitle){ currentTitle = newTitle; updateCT(); updateExplanationDisplay(); }
+  saveSongs(); saveAdded(); saveExplanations(); saveStarred(); saveGems(); saveGoogly(); saveDeep(); saveRomantic(); saveClever(); saveSad(); saveBrilliant(); saveMonthly(); saveRhetorical(); saveTop20();
+  openTitleEditor = null;
+  renderAdminList();
+  showToast('Title updated!');
+}
+
+function toggleExplEditor(idx){
+  if(openExplEditor === idx){ openExplEditor = null; }
+  else { openExplEditor = idx; openTitleEditor = null; }
+  renderAdminList();
+  if(openExplEditor !== null){
+    const ta = document.getElementById('explTA' + idx);
+    if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  }
+}
+
+function saveExpl(idx){
+  const ta = document.getElementById('explTA' + idx);
+  if(!ta) return;
+  const title = SONGS[idx];
+  const text = ta.value.trim();
+  if(text){ explanations[title] = text; }
+  else { delete explanations[title]; }
+  saveExplanations();
+  openExplEditor = null;
+  renderAdminList();
+  updateExplanationDisplay();
+  showToast(text ? 'Insight saved!' : 'Insight removed');
+}
+
+function checkDuplicates(){
+  const map = {};
+  SONGS.forEach((s, i) => {
+    const key = s.toLowerCase().trim();
+    if(!map[key]) map[key] = [];
+    map[key].push(i);
+  });
+  const dupes = Object.entries(map).filter(([k, arr]) => arr.length > 1);
+  const el = document.getElementById('dupResult');
+  if(dupes.length === 0){
+    el.innerHTML = '<div class="dup-result-box clean">' +
+      '<button class="dup-result-close" onclick="document.getElementById(\'dupResult\').style.display=\'none\'">×</button>' +
+      '<div class="dup-result-heading clean">No Duplicates Found</div>' +
+      '<div style="font-size:13px;color:var(--text-secondary);">All ' + SONGS.length + ' titles are unique.</div></div>';
+    el.style.display = '';
+    showToast('No duplicates found!');
+  } else {
+    let html = '<div class="dup-result-box found">' +
+      '<button class="dup-result-close" onclick="document.getElementById(\'dupResult\').style.display=\'none\'">×</button>' +
+      '<div class="dup-result-heading found">Found ' + dupes.length + ' Duplicate' + (dupes.length > 1 ? 's' : '') + '</div>';
+    dupes.forEach(([key, arr]) => {
+      const positions = arr.map(i => '#' + (i+1)).join(', ');
+      html += '<div class="dup-result-item"><span class="dup-title">' + SONGS[arr[0]] + '</span><span class="dup-positions">positions: ' + positions + '</span></div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+    el.style.display = '';
+    showToast(dupes.length + ' duplicate' + (dupes.length > 1 ? 's' : '') + ' found');
+  }
+}
+
+/* ═══════════════════════════════════════════
+   PDF GENERATION
+   ═══════════════════════════════════════════ */
+function downloadPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'pt', format:'letter' });
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const marginL = 54;
+  const marginR = 54;
+  const marginT = 60;
+  const marginB = 50;
+  const usableW = pageW - marginL - marginR;
+  let y = marginT;
+
+  function addFooter(pageNum){
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(8);
+    doc.setTextColor(150);
+    doc.text('Shane Adams Music  ·  Song Title Workshop', pageW/2, pageH - 24, {align:'center'});
+    doc.text('Page ' + pageNum, pageW - marginR, pageH - 24, {align:'right'});
+  }
+
+  function checkPage(){
+    if(y > pageH - marginB - 20){
+      addFooter(doc.getNumberOfPages());
+      doc.addPage();
+      y = marginT;
+    }
+  }
+
+  // ── Title page header ──
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(24);
+  doc.setTextColor(40);
+  doc.text("Shane's Song Titles", pageW/2, y, {align:'center'});
+  y += 20;
+
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(10);
+  doc.setTextColor(120);
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
+  doc.text(SONGS.length + ' titles  ·  Updated ' + dateStr, pageW/2, y, {align:'center'});
+  y += 12;
+
+  // thin line
+  doc.setDrawColor(200);
+  doc.setLineWidth(0.5);
+  doc.line(marginL, y, pageW - marginR, y);
+  y += 20;
+
+  // ── Tag legend ──
+  const tagLegend = [
+    {emoji:'★', label:'Used in a Song', set:starredTitles},
+    {emoji:'💎', label:'Hidden Gem', set:gemTitles},
+    {emoji:'🤪', label:'Off the Wall', set:googlyTitles},
+    {emoji:'🧐', label:'Deep', set:deepTitles},
+    {emoji:'❤️', label:'Romantic', set:romanticTitles},
+    {emoji:'😎', label:'Clever Wordplay', set:cleverTitles},
+    {emoji:'😢', label:'Sad', set:sadTitles},
+    {emoji:'🤩', label:'Brilliant', set:brilliantTitles},
+    {emoji:'📅', label:'Monthly Pick', set:monthlyTitles},
+    {emoji:'❓', label:'Rhetorical Question', set:rhetoricalTitles}
+  ];
+  const activeTags = tagLegend.filter(t => {
+    let count = 0; SONGS.forEach(s => { if(t.set.has(s)) count++; }); return count > 0;
+  });
+
+  if(activeTags.length > 0){
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(7);
+    doc.setTextColor(150);
+    doc.text('LEGEND', marginL, y);
+    y += 10;
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(8);
+    doc.setTextColor(100);
+    const legendText = activeTags.map(t => t.emoji + ' ' + t.label).join('    ');
+    doc.text(legendText, marginL, y);
+    y += 18;
+  }
+
+  // ── Title list ──
+  doc.setFontSize(10);
+  const numColW = 30;
+
+  SONGS.forEach((title, i) => {
+    checkPage();
+
+    // Number
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(9);
+    doc.setTextColor(160);
+    doc.text((i+1) + '.', marginL + numColW - 4, y, {align:'right'});
+
+    // Tags
+    let tags = '';
+    tagLegend.forEach(t => { if(t.set.has(title)) tags += t.emoji + ' '; });
+
+    // Title text
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(10);
+    doc.setTextColor(40);
+    const titleX = marginL + numColW + 4;
+    const maxTitleW = usableW - numColW - 8 - (tags.length > 0 ? 0 : 0);
+
+    // Wrap long titles
+    const lines = doc.splitTextToSize(title, maxTitleW);
+    lines.forEach((line, li) => {
+      checkPage();
+      doc.text(line, titleX, y);
+      if(li === 0 && tags.length > 0){
+        // Tags after first line
+        const titleWidth = doc.getTextWidth(line);
+        doc.setFontSize(8);
+        doc.text(tags.trim(), titleX + titleWidth + 6, y);
+        doc.setFontSize(10);
+      }
+      y += 14;
+    });
+    y += 2; // spacing between entries
+  });
+
+  // ── Top 20 section ──
+  if(top20.length > 0){
+    checkPage();
+    y += 10;
+    doc.setDrawColor(200);
+    doc.line(marginL, y, pageW - marginR, y);
+    y += 18;
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(14);
+    doc.setTextColor(40);
+    doc.text("Shane's Top 20", marginL, y);
+    y += 18;
+
+    top20.forEach((title, i) => {
+      checkPage();
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9);
+      doc.setTextColor(160);
+      doc.text((i+1) + '.', marginL + numColW - 4, y, {align:'right'});
+
+      doc.setFontSize(10);
+      doc.setTextColor(40);
+      const lines = doc.splitTextToSize(title, usableW - numColW - 8);
+      lines.forEach(line => { checkPage(); doc.text(line, marginL + numColW + 4, y); y += 14; });
+      y += 2;
+    });
+  }
+
+  addFooter(doc.getNumberOfPages());
+  doc.save('Shane-Song-Titles-' + today.toISOString().slice(0,10) + '.pdf');
+  showToast('PDF downloaded!');
+}
+</script>
+</body>
+</html>
